@@ -1,0 +1,72 @@
+.markdown-source-view.mod-cm6.is-live-preview {
+/* ======================================================================
+   变量区
+   ====================================================================== */
+  --blank-warn-char: "✕";                  /* 符号 */
+  --blank-warn-color: hsl(360, 100%, 50%);  /* 颜色 */
+  --blank-warn-size: 1em;                   /* 文字大小 */
+  --blank-warn-weight: 900;                 /* 字重 */
+  --blank-warn-stroke: 1px;                 /* 粗细/描边 */
+  --blank-warn-brightness: 1;               /* 亮度: <1则变暗,>1则变亮,1=原色 */
+  --blank-warn-x: -20px;                     /* 水平位置:0=贴着行首,负值=向左移到留白区 */
+  --blank-warn-y: 0px;                      /* 垂直微调:正值向下,负值向上 */
+  --blank-warn-box: calc(var(--font-text-size) * var(--line-height-normal)); /* 一行的高度,一般不用改 */
+
+
+/* ======================================================================
+   空行折叠为0高度
+   ====================================================================== */
+/* Callout、引用块、无序/有序列表、表格之后的空行；表格之前的空行 */
+  & :is(.cm-callout, .HyperMD-quote, .HyperMD-list-line, .cm-table-widget)
+      + .cm-line:has(> br:only-child):not(.cm-active),
+  & .cm-line:has(> br:only-child):not(.cm-active):has(+ .cm-table-widget) {
+    line-height: 0;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  /* Tab缩进内容之后的空行:直接移出布局 */
+  & .cm-line:has(.cm-indent)
+      + .cm-line:not(.cm-active):is(:empty, :has(> br:only-child)) {
+    display: none !important;
+  }
+
+
+/* ======================================================================
+   缺失空行提醒
+   ====================================================================== */
+/* 
+   触发条件:目标元素的"下一行"是非空行,且不属于同一个块
+   实现:符号挂在"下一行"的 ::before 上,并向上画到目标元素最后一行的最左侧。(这样 Callout/表格这类渲染块也能用,且不需要嵌套 :has())
+   新增目标元素:在 :is() 里加一行 `.xxx + .cm-line` 即可
+   例外:目标之后是文档结尾 / 空行 / 同类块的延续行 时,不提醒 
+*/
+  & :is(
+      .cm-callout + .cm-line,
+      .cm-table-widget + .cm-line,
+      .HyperMD-quote + .cm-line:not(.HyperMD-quote),
+      .HyperMD-list-line + .cm-line:not(.HyperMD-list-line):not(:has(.cm-indent))  /* 带缩进的行视为列表项的延续 */
+    ):not(:has(> br:only-child)):not(:empty) {
+    position: relative;
+
+    &::before {
+      content: var(--blank-warn-char);
+      position: absolute;
+      left: var(--blank-warn-x);
+      bottom: 100%;                    /* 贴在下一行的顶边 = 目标元素最后一行 */
+      height: var(--blank-warn-box);
+      line-height: var(--blank-warn-box);
+      text-indent: 0;                  /* 防止继承悬挂缩进 */
+      transform: translateY(var(--blank-warn-y));
+
+      font-size: var(--blank-warn-size);
+      font-weight: var(--blank-warn-weight);
+      color: var(--blank-warn-color);
+      -webkit-text-stroke: var(--blank-warn-stroke) currentColor;
+      filter: brightness(var(--blank-warn-brightness));
+
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+}
