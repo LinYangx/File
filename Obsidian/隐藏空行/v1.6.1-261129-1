@@ -1,0 +1,127 @@
+/* ==========================================================================
+   隐藏空行 v1.7.0-20261129
+   在实时预览中折叠特定位置的空行,并提供两种辅助标记:
+     ① 缺失空行提醒 —— 目标元素下方没有空行时,在其最后一行的最左侧显示符号
+     ② 行号栏横线   —— 被折叠行的行号由横线代替
+   - 需 Obsidian 1.4+(使用原生 CSS 嵌套与 :has())
+   - 配合插件 Collapsed Line Marker 时,横线数量会跟随下方行号的位数;
+     未启用插件时,横线固定显示为 --collapsed-line-marker-char 的值
+   - 结构:[变量区] 集中全部可调参数;[规则区] 只引用变量,通常无需改动
+   ========================================================================== */
+
+
+/* ==========================================================================
+   [变量区]
+   ========================================================================== */
+
+body {
+
+  /* ---------- ① 缺失空行提醒 ---------- */
+  --blank-warn-char: "✕";                   /* 符号:任意字符/短字符串 */
+  --blank-warn-color: hsl(360, 100%, 50%);  /* 颜色 */
+  --blank-warn-size: 1em;                   /* 大小(相对正文字号) */
+  --blank-warn-weight: 900;                 /* 字重:100~900(需字体支持多字重) */
+  --blank-warn-stroke: 1px;                 /* 粗细:描边加粗,0px = 不加粗 */
+  --blank-warn-brightness: 1;               /* 亮度:<1 变暗,>1 变亮,1 = 原色 */
+  --blank-warn-x: -20px;                    /* 水平位置:0 = 贴着行首,负值 = 向左移到留白区 */
+  --blank-warn-y: 0px;                      /* 垂直微调:正值向下,负值向上 */
+
+  /* ---------- ② 行号栏折叠标记 ---------- */
+  --collapsed-line-marker-char: "===";                /* 横线内容(未启用插件时生效) */
+  --collapsed-line-marker-color: hsl(258, 70%, 66%);  /* 横线颜色 */
+  --collapsed-line-marker-weight: 600;                /* 横线粗细(字重) */
+  --collapsed-line-marker-offset: -0.55em;            /* 横线纵向位置(越小越靠上) */
+  --collapsed-line-marker-inset: 5px;                 /* 横线距行号栏右边缘的距离 */
+
+  /* ---------- 内部派生值(一般不用改) ---------- */
+  --blank-warn-box: calc(var(--font-text-size) * var(--line-height-normal)); /* 正文一行的高度 */
+}
+
+
+/* ==========================================================================
+   [规则区]
+   ========================================================================== */
+
+.markdown-source-view.mod-cm6.is-live-preview {
+
+  /* ==================== 规则 1:空行折叠 ==================== */
+
+  /* 1-a 折叠为 0 高度
+     - Callout、引用块、无序/有序列表、表格之后的空行
+     - 表格之前的空行
+     (光标所在行 .cm-active 保持原样,方便编辑) */
+  & :is(.cm-callout, .HyperMD-quote, .HyperMD-list-line, .cm-table-widget)
+      + .cm-line:has(> br:only-child):not(.cm-active),
+  & .cm-line:has(> br:only-child):not(.cm-active):has(+ .cm-table-widget) {
+    line-height: 0;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  /* 1-b 直接移出布局
+     - Tab 缩进内容之后的空行 */
+  & .cm-line:has(.cm-indent)
+      + .cm-line:not(.cm-active):is(:empty, :has(> br:only-child)) {
+    display: none !important;
+  }
+
+
+  /* ==================== 规则 2:缺失空行提醒 ====================
+     触发条件:目标元素的「下一行」是非空行,且不属于同一个块
+     实现:符号挂在「下一行」的 ::before 上,并向上画到目标元素最后一行的最左侧
+           (这样 Callout / 表格这类渲染块也能用,且不需要嵌套 :has())
+     新增目标元素:在 :is() 里加一行 `.xxx + .cm-line` 即可
+     例外:目标之后是文档结尾 / 空行 / 同类块的延续行 时,不提醒 */
+  & :is(
+      .cm-callout + .cm-line,
+      .cm-table-widget + .cm-line,
+      .HyperMD-quote + .cm-line:not(.HyperMD-quote),
+      .HyperMD-list-line + .cm-line:not(.HyperMD-list-line):not(:has(.cm-indent))  /* 带缩进的行视为列表项的延续 */
+    ):not(:has(> br:only-child)):not(:empty) {
+    position: relative;
+
+    &::before {
+      content: var(--blank-warn-char);
+      position: absolute;
+      left: var(--blank-warn-x);
+      bottom: 100%;                         /* 贴在下一行的顶边 = 目标元素最后一行 */
+      height: var(--blank-warn-box);
+      line-height: var(--blank-warn-box);
+      text-indent: 0;                       /* 防止继承悬挂缩进 */
+      transform: translateY(var(--blank-warn-y));
+
+      font-size: var(--blank-warn-size);
+      font-weight: var(--blank-warn-weight);
+      color: var(--blank-warn-color);
+      -webkit-text-stroke: var(--blank-warn-stroke) currentColor;
+      filter: brightness(var(--blank-warn-brightness));
+
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+
+  /* ==================== 规则 3:行号栏折叠标记 ====================
+     被折叠的行高度为 0,CodeMirror 会给它的行号元素写入 height: 0px。
+     隐藏它自己的数字,改在其位置画一条横线,
+     并上移到下一条可见行的行号上方。 */
+  & .cm-lineNumbers .cm-gutterElement[style*="height: 0px"] {
+    position: relative;
+    color: transparent !important;
+
+    &::before {
+      content: var(--collapsed-line-marker-char);
+      position: absolute;
+      top: var(--collapsed-line-marker-offset);
+      right: var(--collapsed-line-marker-inset);
+      z-index: 1;
+
+      color: var(--collapsed-line-marker-color);
+      font-size: inherit;
+      font-weight: var(--collapsed-line-marker-weight);
+      line-height: 1;
+      pointer-events: none;
+    }
+  }
+}
