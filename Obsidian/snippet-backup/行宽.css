@@ -1,0 +1,68 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+body {
+  /* 正文笔记区 */
+  --gap-left: 35px;   /* 推荐35px */
+  --gap-right: 0px;  /* 右侧留白 */
+  
+  /* 行号栏 */
+  --line-number-gutter-offset-x: -2px;     /* 水平偏移量；左(-)右(+)；推荐-2px */
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* 编辑模式(实时预览/源码) */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-scroller {
+  padding-left: var(--gap-left) !important;
+  padding-right: var(--gap-right) !important;
+}
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-sizer {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 表格单元格内的编辑器不继承正文左右留白 */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .table-cell-wrapper .cm-scroller {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 取消表格组件右侧的拖拽留白及负外边距，避免撑大行宽 */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-embed-block.cm-table-widget.markdown-rendered {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 隐藏表格横向滚动条，保留横向滚动能力 */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget,
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget .table-wrapper {
+  scrollbar-width: none !important;
+}
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget::-webkit-scrollbar:horizontal,
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget .table-wrapper::-webkit-scrollbar:horizontal {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* 编辑模式与实时预览：仅调整行号栏，不移动折叠按钮等其他栏 */
+.markdown-source-view.mod-cm6 .cm-gutters .cm-lineNumbers {
+  transform: translateX(var(--line-number-gutter-offset-x));
+}
+
+/* 阅读模式 */
+.markdown-preview-view:not(.is-readable-line-width) {
+  padding-left: var(--gap-left) !important;
+  padding-right: var(--gap-right) !important;
+}
+.markdown-preview-view:not(.is-readable-line-width) .markdown-preview-sizer {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

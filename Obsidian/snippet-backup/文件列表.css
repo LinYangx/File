@@ -1,0 +1,294 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+body {
+  /* =============== 行布局 =============== */
+  --fe-item-height: 22px;        /* 行号 */
+  --fe-item-line-height: 1.2;
+  --fe-item-gap: 0px;            /* 行间距 */
+  --fe-item-pad-right: 6px;      /* 行右侧内边距 */
+  --fe-item-radius: 0px;
+
+  /* =============== 折叠箭头 =============== */
+  --fe-chevron-left: 0px;        /* 箭头与左缘的距离 */
+  --fe-chevron-text-gap: 2px;    /* 箭头与标题的间距 */
+  --fe-chevron-size: 10px;       /* 箭头大小 */
+  --fe-chevron-color: var(--nav-collapse-icon-color);
+
+  /* =============== 层级缩进 =============== */
+  --fe-child-indent: 10px;
+  --fe-file-shift: -999px;
+
+  /* =============== 树线 =============== */
+  /* 通用变量 */
+  --fe-guide-width: 0.18rem;
+  --fe-guide-offset: 0px;
+  --fe-guide-color: #888;
+  --fe-guide-opacity: 1;
+  --fe-guide-style: solid;
+  --fe-guide-transition: border-color 0.15s ease, opacity 0.15s ease;
+  /* 颜色 */
+  --fe-guide-l1-color: var(--h1-block-bg);
+  --fe-guide-l2-color: var(--h2-block-bg);
+  --fe-guide-l3-color: var(--h3-block-bg);
+  --fe-guide-l4-color: var(--h4-block-bg);
+  --fe-guide-l5-color: var(--h5-bar-color);
+  /* 粗细 */
+  --fe-guide-l1-width: var(--fe-guide-width);
+  --fe-guide-l2-width: var(--fe-guide-width);
+  --fe-guide-l3-width: var(--fe-guide-width);
+  --fe-guide-l4-width: var(--fe-guide-width);
+  --fe-guide-l5-width: var(--fe-guide-width);
+  /* 偏移 */
+  --fe-guide-l1-offset: var(--fe-guide-offset);
+  --fe-guide-l2-offset: var(--fe-guide-offset);
+  --fe-guide-l3-offset: var(--fe-guide-offset);
+  --fe-guide-l4-offset: var(--fe-guide-offset);
+  --fe-guide-l5-offset: var(--fe-guide-offset);
+  /* 透明度 */
+  --fe-guide-l1-opacity: var(--fe-guide-opacity);
+  --fe-guide-l2-opacity: var(--fe-guide-opacity);
+  --fe-guide-l3-opacity: var(--fe-guide-opacity);
+  --fe-guide-l4-opacity: var(--fe-guide-opacity);
+  --fe-guide-l5-opacity: var(--fe-guide-opacity);
+  /* 线型 */
+  --fe-guide-l1-style: var(--fe-guide-style);
+  --fe-guide-l2-style: var(--fe-guide-style);
+  --fe-guide-l3-style: var(--fe-guide-style);
+  --fe-guide-l4-style: var(--fe-guide-style);
+  --fe-guide-l5-style: var(--fe-guide-style);
+  
+  /* =============== 文件夹文字亮度 =============== */
+  /* 1为原色,＜1则暗,＞1则亮 */
+  --fe-folder-brightness: 1.2;
+  
+  /* =============== 悬停与选中颜色 =============== */
+  /* 默认继承Obsidian主题色 */
+  --fe-hover-bg: var(--background-modifier-hover);
+  --fe-hover-text: var(--text-normal);
+  --fe-active-bg: var(--background-modifier-active-hover, var(--background-modifier-hover));
+  --fe-active-text: var(--text-normal);
+
+  /* =============== 滚动条 =============== */
+  --fe-scrollbar-size: 0px;
+  --fe-scrollbar-native-width: none;
+  --fe-scrollbar-bg: transparent;
+
+  /* =============== 派生变量：文件标题左留白 =============== */
+  --fe-file-title-pad-left: calc(
+    var(--fe-chevron-left)
+    + var(--fe-chevron-size)
+    + var(--fe-chevron-text-gap)
+    + var(--fe-file-shift)
+  );
+}
+
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* ======================================================================
+   层级缩进
+   ====================================================================== */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self {
+  display: flex;
+  align-items: center;
+  height: var(--fe-item-height);
+  line-height: var(--fe-item-line-height);
+  margin: var(--fe-item-gap) 0;
+  padding: 0 var(--fe-item-pad-right) 0 0;
+  border-radius: var(--fe-item-radius);
+}
+
+/* 文件夹行：移除原生左内边距,使箭头贴左缘 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self.mod-collapsible {
+  padding-left: 0 !important;
+}
+
+/* ======================================================================
+   折叠箭头
+   ====================================================================== */
+/* 清除主题定位,以变量控制位置和尺寸 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self > .collapse-icon {
+  position: static !important;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--fe-chevron-size);
+  height: var(--fe-chevron-size);
+  margin: 0 !important;
+  margin-left: var(--fe-chevron-left) !important;
+  margin-right: var(--fe-chevron-text-gap) !important;
+  color: var(--fe-chevron-color);
+}
+
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self > .collapse-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 文件标题：双写物理与逻辑属性,兼容不同主题 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-file > .nav-file-title,
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title {
+  padding-left: var(--fe-file-title-pad-left) !important;
+  padding-inline-start: var(--fe-file-title-pad-left) !important;
+}
+
+/* ======================================================================
+   树线
+   ====================================================================== */
+/* 子级容器：统一缩进,默认映射第1层树线样式 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-children {
+  --_fe-guide-width: var(--fe-guide-l1-width);
+  --_fe-guide-color: var(--fe-guide-l1-color);
+  --_fe-guide-style: var(--fe-guide-l1-style);
+  --_fe-guide-offset: var(--fe-guide-l1-offset);
+  --_fe-guide-opacity: var(--fe-guide-l1-opacity);
+
+  position: relative;
+  margin-left: var(--fe-child-indent) !important;
+  padding-left: 0 !important;
+  border-left: none;
+}
+
+/* 第2层树线样式映射 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .tree-item-children
+  > .nav-folder
+  > .tree-item-children {
+  --_fe-guide-width: var(--fe-guide-l2-width);
+  --_fe-guide-color: var(--fe-guide-l2-color);
+  --_fe-guide-style: var(--fe-guide-l2-style);
+  --_fe-guide-offset: var(--fe-guide-l2-offset);
+  --_fe-guide-opacity: var(--fe-guide-l2-opacity);
+}
+/* 第3层树线样式映射 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .tree-item-children
+  > .nav-folder
+  > .tree-item-children
+  > .nav-folder
+  > .tree-item-children {
+  --_fe-guide-width: var(--fe-guide-l3-width);
+  --_fe-guide-color: var(--fe-guide-l3-color);
+  --_fe-guide-style: var(--fe-guide-l3-style);
+  --_fe-guide-offset: var(--fe-guide-l3-offset);
+  --_fe-guide-opacity: var(--fe-guide-l3-opacity);
+}
+/* 第4层树线样式映射 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .tree-item-children
+  > .nav-folder
+  > .tree-item-children
+  > .nav-folder
+  > .tree-item-children
+  > .nav-folder
+  > .tree-item-children {
+  --_fe-guide-width: var(--fe-guide-l4-width);
+  --_fe-guide-color: var(--fe-guide-l4-color);
+  --_fe-guide-style: var(--fe-guide-l4-style);
+  --_fe-guide-offset: var(--fe-guide-l4-offset);
+  --_fe-guide-opacity: var(--fe-guide-l4-opacity);
+}
+/* 第5层树线样式映射；更深层级沿用第5层 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder:not(.mod-root) > .tree-item-children
+  > .nav-folder
+  > .tree-item-children
+  > .nav-folder
+  > .tree-item-children
+  > .nav-folder
+  > .tree-item-children
+  > .nav-folder
+  > .tree-item-children {
+  --_fe-guide-width: var(--fe-guide-l5-width);
+  --_fe-guide-color: var(--fe-guide-l5-color);
+  --_fe-guide-style: var(--fe-guide-l5-style);
+  --_fe-guide-offset: var(--fe-guide-l5-offset);
+  --_fe-guide-opacity: var(--fe-guide-l5-opacity);
+}
+
+/* 位置自动跟随当前层级的宽度与偏移量 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-children::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(
+    var(--fe-chevron-left)
+    + var(--fe-chevron-size) / 2
+    - var(--fe-child-indent)
+    - var(--_fe-guide-width) / 2
+    + var(--_fe-guide-offset)
+  );
+  width: 0;
+  border-left: var(--_fe-guide-width) var(--_fe-guide-style) var(--_fe-guide-color);
+  opacity: var(--_fe-guide-opacity);
+  pointer-events: none;
+  transition: var(--fe-guide-transition);
+}
+
+/* 根目录没有父文件夹行,不绘制树线 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder.mod-root > .tree-item-children::before {
+  display: none;
+}
+
+/* ======================================================================
+   文件夹标题
+   ====================================================================== */
+/* 标题过长时省略 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-inner {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 仅调节文件夹标题亮度,不影响文件名、箭头和状态色 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self.mod-collapsible > .tree-item-inner {
+  filter: brightness(var(--fe-folder-brightness));
+}
+
+/* ======================================================================
+   悬停与选中
+   ====================================================================== */
+/* 悬停状态 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self:hover {
+  background-color: var(--fe-hover-bg);
+  color: var(--fe-hover-text);
+}
+
+/* 选中状态：当前笔记、最近焦点及多选项 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self.is-active,
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self.has-focus,
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self.is-selected {
+  background-color: var(--fe-active-bg);
+  color: var(--fe-active-text);
+}
+
+/* 选中状态下,箭头随文字变色 */
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self.is-active > .collapse-icon,
+.workspace-leaf-content[data-type="file-explorer"] .tree-item-self.has-focus > .collapse-icon {
+  color: var(--fe-active-text);
+}
+
+/* ======================================================================
+   滚动条
+   ====================================================================== */
+/* 隐藏滚动条并回收空间 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-files-container {
+  padding-right: 0 !important;
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+  -ms-overflow-style: none;
+
+  /* Obsidian 内部变量 */
+  --scrollbar-width: var(--fe-scrollbar-size);
+  --scrollbar-native-width: var(--fe-scrollbar-native-width);
+}
+
+/* WebKit / Chromium */
+.workspace-leaf-content[data-type="file-explorer"] .nav-files-container::-webkit-scrollbar {
+  display: none !important;
+  width: var(--fe-scrollbar-size) !important;
+  height: var(--fe-scrollbar-size) !important;
+  background: var(--fe-scrollbar-bg) !important;
+}

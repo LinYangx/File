@@ -1,0 +1,10 @@
+/* ==================================================
+    取消全选
+   ================================================== */
+.is-live-preview .cm-embed-block:has(.callout.is-collapsible:not(.is-collapsed)) {
+  pointer-events: none !important;
+}
+
+.is-live-preview .cm-embed-block:has(.callout.is-collapsible:not(.is-collapsed)) :is(.edit-block-button, .callout-title, .callout-fold, a) {
+  pointer-events: auto !important;
+}

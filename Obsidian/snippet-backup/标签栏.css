@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Obsidian：主编辑区原生水平标签栏
+   范围：主编辑区普通水平标签，不影响堆叠标签与左右侧栏。
+   使用：只修改上方[变量区]，下方[规则区]无需调整。
+   ========================================================================== */
+
+
+/* ================================[变量区]================================ */
+
+body {
+    /* ---------- 01. 标签栏整体 ---------- */
+    --mth-bar-height: 30px; /* 标签栏总高度，包含上下内边距 */
+    --mth-bar-padding: 0px 0px; /* 标签栏内边距，依次支持一至四个 CSS 长度值 */
+    --mth-bar-bg: var(--tab-container-background, var(--background-secondary)); /* 标签栏整体背景颜色 */
+    --mth-bar-border-width: 0 0 1px 0; /* 标签栏边框宽度，顺序为上、右、下、左 */
+    --mth-bar-border-style: solid; /* 标签栏边框样式，可设为 solid、dashed、none 等 */
+    --mth-bar-border-color: var(--divider-color); /* 标签栏边框颜色 */
+    --mth-bar-shadow: none; /* 标签栏整体阴影，设为 none 可关闭 */
+
+    /* ---------- 02. 标签列表 ---------- */
+    --mth-list-margin: 0; /* 标签列表外边距 */
+    --mth-list-padding: 0; /* 标签列表内边距 */
+    --mth-list-gap: 0px; /* 相邻标签之间的水平间距 */
+    --mth-list-bg: transparent; /* 标签列表背景颜色，transparent 表示透明 */
+    --mth-list-border: 0 solid transparent; /* 标签列表边框，依次为宽度、样式、颜色 */
+    --mth-list-radius: 0; /* 标签列表背景区域四周圆角的半径 */
+    --mth-list-shadow: none; /* 标签列表阴影，设为 none 可关闭 */
+
+    /* ---------- 03. 标签栏右侧空白区域 ---------- */
+    --mth-spacer-display: block; /* 空白区域显示方式，设为 none 可隐藏 */
+    --mth-spacer-flex: 1 1 auto; /* 空白区域弹性布局，控制其如何占用剩余空间 */
+    --mth-spacer-min-width: 0; /* 空白区域允许收缩到的最小宽度 */
+    --mth-spacer-bg: transparent; /* 空白区域背景颜色 */
+
+    /* ---------- 04. 标签尺寸与布局 ---------- */
+    --mth-tab-flex: 1 1 0; /* 标签弹性布局；改为 0 1 auto 可按内容宽度排列 */
+    --mth-tab-height: 100%; /* 单个标签高度，100% 表示填满标签列表可用高度 */
+    --mth-tab-min-width: 80px; /* 单个标签允许收缩到的最小宽度 */
+    --mth-tab-max-width: 240px; /* 单个标签允许扩展到的最大宽度 */
+    --mth-tab-margin: 0; /* 单个标签外边距 */
+    --mth-tab-padding: 0; /* 单个标签外层的内边距 */
+    --mth-tab-radius: 0px; /* 标签四周圆角半径，也支持分别设置四角 */
+    --mth-tab-border-width: 0px; /* 标签边框宽度，建议各状态保持一致以避免跳动 */
+    --mth-tab-border-style: solid; /* 标签边框样式，可设为 solid、dashed、none 等 */
+    --mth-tab-z-index: auto; /* 普通标签层叠顺序，用于处理阴影或重叠 */
+    --mth-tab-active-z-index: 1; /* 活动标签层叠顺序，通常应不低于普通标签 */
+
+    /* 标签内部布局 */
+    --mth-inner-height: 100%; /* 标签内部内容区域高度 */
+    --mth-inner-padding: 0 6px; /* 标签内部左右留白及上下内边距 */
+    --mth-inner-gap: 6px; /* 标签图标、标题和关闭按钮之间的间距 */
+    --mth-inner-bg: transparent; /* 标签内部背景，通常保持透明以显示外层背景 */
+    --mth-inner-shadow: none; /* 标签内部阴影，设为 none 可关闭 */
+    --mth-native-decoration-display: none; /* 原生活动标签弧形装饰；none 隐藏，block 恢复 */
+
+    /* ---------- 05. 普通标签 ---------- */
+    --mth-tab-bg: transparent; /* 普通标签背景颜色 */
+    --mth-tab-text: var(--tab-text-color, var(--text-muted)); /* 普通标签标题文字颜色 */
+    --mth-tab-border-color: transparent; /* 普通标签边框颜色 */
+    --mth-tab-shadow: none; /* 普通标签阴影 */
+    --mth-tab-opacity: 1; /* 普通标签整体不透明度，范围为 0 至 1 */
+    --mth-title-weight: var(--font-normal); /* 普通标签标题字重，如 400、500、600 */
+    --mth-icon-color: var(--text-faint); /* 普通标签类型图标颜色 */
+    --mth-icon-opacity: 0.75; /* 普通标签类型图标不透明度 */
+
+    /* ---------- 06. 悬停标签 ---------- */
+    --mth-tab-hover-bg: var(--background-modifier-hover); /* 鼠标悬停时的标签背景颜色 */
+    --mth-tab-hover-text: var(--text-normal); /* 鼠标悬停时的标题文字颜色 */
+    --mth-tab-hover-border-color: transparent; /* 鼠标悬停时的标签边框颜色 */
+    --mth-tab-hover-shadow: none; /* 鼠标悬停时的标签阴影 */
+    --mth-tab-hover-opacity: 1; /* 鼠标悬停时的标签整体不透明度 */
+    --mth-title-hover-weight: var(--font-normal); /* 鼠标悬停时的标题字重 */
+    --mth-icon-hover-color: var(--text-muted); /* 鼠标悬停时的标签类型图标颜色 */
+    --mth-icon-hover-opacity: 1; /* 鼠标悬停时的标签类型图标不透明度 */
+
+    /* ---------- 07. 活动标签 ---------- */
+    --mth-tab-active-bg: var(--tab-background-active, var(--background-primary)); /* 当前活动标签背景颜色 */
+    --mth-tab-active-text: var(--tab-text-color-focused-active-current, var(--text-normal)); /* 当前活动标签标题颜色 */
+    --mth-tab-active-border-color: var(--divider-color); /* 当前活动标签边框颜色 */
+    --mth-tab-active-shadow: inset 0 -2px 0 var(--interactive-accent); /* 活动标签阴影；默认形成底部强调线，none 可取消 */
+    --mth-tab-active-opacity: 1; /* 当前活动标签整体不透明度 */
+    --mth-title-active-weight: var(--font-semibold); /* 当前活动标签标题字重 */
+    --mth-icon-active-color: var(--interactive-accent); /* 当前活动标签类型图标颜色 */
+    --mth-icon-active-opacity: 1; /* 当前活动标签类型图标不透明度 */
+
+    /* ---------- 08. 标签标题 ---------- */
+    --mth-title-font-family: var(--font-interface); /* 标题字体族，可填入自定义字体列表 */
+    --mth-title-font-size: var(--font-ui-small); /* 标题文字大小 */
+    --mth-title-font-style: normal; /* 标题字体样式，可设为 normal、italic 等 */
+    --mth-title-line-height: 1.2; /* 标题文字行高，可使用无单位数值 */
+    --mth-title-letter-spacing: 0; /* 标题字符间距，如 0.02em */
+    --mth-title-text-transform: none; /* 标题大小写转换，可设为 uppercase、lowercase 等 */
+    --mth-title-text-align: left; /* 标题在可用空间内的水平对齐方式 */
+    --mth-title-text-shadow: none; /* 标题文字阴影，设为 none 可关闭 */
+    --mth-title-margin: 0; /* 标题文字外边距 */
+    --mth-title-padding: 0; /* 标题文字内边距 */
+    --mth-title-flex: 1 1 auto; /* 标题弹性布局，默认占用图标与按钮之间的剩余空间 */
+    --mth-title-white-space: nowrap; /* 标题换行方式，nowrap 表示保持单行 */
+    --mth-title-overflow: hidden; /* 标题溢出处理方式，通常保持 hidden */
+    --mth-title-text-overflow: ellipsis; /* 标题溢出标记，ellipsis 表示显示省略号 */
+
+    /* ---------- 09. 标签类型图标 ---------- */
+    --mth-icon-size: 14px; /* 标签类型图标的宽度和高度 */
+    --mth-icon-stroke-width: 2px; /* 标签类型 SVG 图标的线条粗细 */
+
+    /* ---------- 10. 关闭按钮 ---------- */
+    --mth-close-display: flex; /* 关闭按钮显示方式，设为 none 可彻底隐藏 */
+    --mth-close-order: 0; /* 关闭按钮排列顺序，可用于调整其在标签内部的位置 */
+    --mth-close-size: 18px; /* 关闭按钮点击区域的宽度和高度 */
+    --mth-close-icon-size: 12px; /* 关闭按钮内部叉号图标的宽度和高度 */
+    --mth-close-stroke-width: 2px; /* 关闭按钮叉号图标的线条粗细 */
+    --mth-close-margin: 0 0 0 2px; /* 关闭按钮外边距，顺序为上、右、下、左 */
+    --mth-close-padding: 0; /* 关闭按钮内边距 */
+    --mth-close-color: var(--text-faint); /* 关闭按钮叉号颜色 */
+    --mth-close-bg: transparent; /* 关闭按钮默认背景颜色 */
+    --mth-close-border: 0 solid transparent; /* 关闭按钮边框，依次为宽度、样式、颜色 */
+    --mth-close-radius: 4px; /* 关闭按钮背景区域圆角半径 */
+    --mth-close-opacity: 0; /* 普通标签关闭按钮不透明度；0 隐藏，1 始终显示 */
+    --mth-close-pointer-events: none; /* 普通状态鼠标事件；none 禁止点击，auto 允许点击 */
+    --mth-close-visible-opacity: 1; /* 标签悬停或活动时，关闭按钮的不透明度 */
+    --mth-close-visible-pointer-events: auto; /* 标签悬停或活动时，是否允许点击关闭按钮 */
+    --mth-close-hover-color: var(--text-normal); /* 鼠标直接悬停关闭按钮时的叉号颜色 */
+    --mth-close-hover-bg: var(--background-modifier-hover); /* 鼠标直接悬停关闭按钮时的背景颜色 */
+    --mth-close-hover-opacity: 1; /* 鼠标直接悬停关闭按钮时的不透明度 */
+
+    /* ---------- 11. “新建标签”和“标签列表”按钮 ---------- */
+    --mth-new-tab-display: inline-flex; /* 新建标签按钮显示方式，设为 none 可隐藏 */
+    --mth-tab-list-display: inline-flex; /* 标签列表按钮显示方式，设为 none 可隐藏 */
+    --mth-control-size: 28px; /* 两个右侧控制按钮的宽度和高度 */
+    --mth-control-icon-size: 16px; /* 两个右侧控制按钮内部图标的大小 */
+    --mth-control-stroke-width: 2px; /* 两个右侧控制按钮图标的线条粗细 */
+    --mth-control-margin: 0 0 0 2px; /* 两个右侧控制按钮的外边距 */
+    --mth-control-padding: 0; /* 两个右侧控制按钮的内边距 */
+    --mth-control-color: var(--text-muted); /* 两个右侧控制按钮的默认图标颜色 */
+    --mth-control-bg: transparent; /* 两个右侧控制按钮的默认背景颜色 */
+    --mth-control-border: 0 solid transparent; /* 两个右侧控制按钮的边框 */
+    --mth-control-radius: 6px; /* 两个右侧控制按钮的圆角半径 */
+    --mth-control-opacity: 1; /* 两个右侧控制按钮的默认不透明度 */
+    --mth-control-hover-color: var(--text-normal); /* 两个右侧控制按钮悬停时的图标颜色 */
+    --mth-control-hover-bg: var(--background-modifier-hover); /* 两个右侧控制按钮悬停时的背景颜色 */
+    --mth-control-hover-opacity: 1; /* 两个右侧控制按钮悬停时的不透明度 */
+
+    /* ---------- 12. 键盘焦点与动画 ---------- */
+    --mth-focus-outline: 2px solid var(--interactive-accent); /* 键盘焦点轮廓，依次为宽度、样式、颜色 */
+    --mth-focus-outline-offset: 1px; /* 键盘焦点轮廓与元素边缘之间的距离 */
+    --mth-transition-properties: background-color, color, border-color, box-shadow, opacity; /* 参与状态过渡动画的属性 */
+    --mth-transition-duration: 120ms; /* 状态过渡动画时长，设为 0ms 可关闭动画 */
+    --mth-transition-easing: ease; /* 状态过渡动画速度曲线，如 ease、linear、ease-in-out */
+}
+
+
+/* ================================[规则区]================================ */
+
+/* 标签栏外容器 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+> .workspace-tab-header-container {
+    box-sizing: border-box;
+    height: var(--mth-bar-height);
+    min-height: var(--mth-bar-height);
+    padding: var(--mth-bar-padding);
+    background: var(--mth-bar-bg);
+    border-width: var(--mth-bar-border-width);
+    border-style: var(--mth-bar-border-style);
+    border-color: var(--mth-bar-border-color);
+    box-shadow: var(--mth-bar-shadow);
+}
+
+/* 标签列表 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-container-inner {
+    box-sizing: border-box;
+    height: 100%;
+    margin: var(--mth-list-margin);
+    padding: var(--mth-list-padding);
+    gap: var(--mth-list-gap);
+    background: var(--mth-list-bg);
+    border: var(--mth-list-border);
+    border-radius: var(--mth-list-radius);
+    box-shadow: var(--mth-list-shadow);
+}
+
+/* 标签栏空白区域 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-spacer {
+    display: var(--mth-spacer-display);
+    flex: var(--mth-spacer-flex);
+    min-width: var(--mth-spacer-min-width);
+    background: var(--mth-spacer-bg);
+}
+
+/* 普通标签 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header {
+    position: relative;
+    z-index: var(--mth-tab-z-index);
+    box-sizing: border-box;
+    flex: var(--mth-tab-flex);
+    align-self: center;
+    height: var(--mth-tab-height);
+    min-width: var(--mth-tab-min-width);
+    max-width: var(--mth-tab-max-width);
+    margin: var(--mth-tab-margin);
+    padding: var(--mth-tab-padding);
+    overflow: visible;
+    color: var(--mth-tab-text);
+    background-color: var(--mth-tab-bg);
+    border-width: var(--mth-tab-border-width);
+    border-style: var(--mth-tab-border-style);
+    border-color: var(--mth-tab-border-color);
+    border-radius: var(--mth-tab-radius);
+    box-shadow: var(--mth-tab-shadow);
+    opacity: var(--mth-tab-opacity);
+}
+
+/* 悬停标签 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header:hover {
+    color: var(--mth-tab-hover-text);
+    background-color: var(--mth-tab-hover-bg);
+    border-color: var(--mth-tab-hover-border-color);
+    box-shadow: var(--mth-tab-hover-shadow);
+    opacity: var(--mth-tab-hover-opacity);
+}
+
+/* 活动标签 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header.is-active {
+    z-index: var(--mth-tab-active-z-index);
+    color: var(--mth-tab-active-text);
+    background-color: var(--mth-tab-active-bg);
+    border-color: var(--mth-tab-active-border-color);
+    box-shadow: var(--mth-tab-active-shadow);
+    opacity: var(--mth-tab-active-opacity);
+}
+
+/* 关闭原生弧形装饰 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header.is-active::before,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header.is-active::after {
+    display: var(--mth-native-decoration-display);
+}
+
+/* 标签内部 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: var(--mth-inner-height);
+    padding: var(--mth-inner-padding);
+    gap: var(--mth-inner-gap);
+    background: var(--mth-inner-bg);
+    border-radius: inherit;
+    box-shadow: var(--mth-inner-shadow);
+}
+
+/* 标签标题 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-title {
+    flex: var(--mth-title-flex);
+    min-width: 0;
+    margin: var(--mth-title-margin);
+    padding: var(--mth-title-padding);
+    overflow: var(--mth-title-overflow);
+    color: var(--mth-tab-text);
+    font-family: var(--mth-title-font-family);
+    font-size: var(--mth-title-font-size);
+    font-style: var(--mth-title-font-style);
+    font-weight: var(--mth-title-weight);
+    line-height: var(--mth-title-line-height);
+    letter-spacing: var(--mth-title-letter-spacing);
+    text-align: var(--mth-title-text-align);
+    text-transform: var(--mth-title-text-transform);
+    text-shadow: var(--mth-title-text-shadow);
+    white-space: var(--mth-title-white-space);
+    text-overflow: var(--mth-title-text-overflow);
+}
+
+/* 悬停标签标题 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header:hover
+.workspace-tab-header-inner-title {
+    color: var(--mth-tab-hover-text);
+    font-weight: var(--mth-title-hover-weight);
+}
+
+/* 活动标签标题 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header.is-active
+.workspace-tab-header-inner-title {
+    color: var(--mth-tab-active-text);
+    font-weight: var(--mth-title-active-weight);
+}
+
+/* 标签类型图标 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-icon {
+    flex: 0 0 auto;
+    color: var(--mth-icon-color);
+    opacity: var(--mth-icon-opacity);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header:hover
+.workspace-tab-header-inner-icon {
+    color: var(--mth-icon-hover-color);
+    opacity: var(--mth-icon-hover-opacity);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header.is-active
+.workspace-tab-header-inner-icon {
+    color: var(--mth-icon-active-color);
+    opacity: var(--mth-icon-active-opacity);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-icon svg {
+    width: var(--mth-icon-size);
+    height: var(--mth-icon-size);
+    stroke-width: var(--mth-icon-stroke-width);
+}
+
+/* 关闭按钮 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-close-button {
+    box-sizing: border-box;
+    display: var(--mth-close-display);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    order: var(--mth-close-order);
+    width: var(--mth-close-size);
+    height: var(--mth-close-size);
+    margin: var(--mth-close-margin);
+    padding: var(--mth-close-padding);
+    color: var(--mth-close-color);
+    background: var(--mth-close-bg);
+    border: var(--mth-close-border);
+    border-radius: var(--mth-close-radius);
+    opacity: var(--mth-close-opacity);
+    pointer-events: var(--mth-close-pointer-events);
+}
+
+/* 悬停或活动标签显示关闭按钮 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header:hover
+.workspace-tab-header-inner-close-button,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header.is-active
+.workspace-tab-header-inner-close-button {
+    opacity: var(--mth-close-visible-opacity);
+    pointer-events: var(--mth-close-visible-pointer-events);
+}
+
+/* 关闭按钮自身悬停 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-close-button:hover {
+    color: var(--mth-close-hover-color);
+    background: var(--mth-close-hover-bg);
+    opacity: var(--mth-close-hover-opacity);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-close-button svg {
+    width: var(--mth-close-icon-size);
+    height: var(--mth-close-icon-size);
+    stroke-width: var(--mth-close-stroke-width);
+}
+
+/* 新建标签、标签列表按钮 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-new-tab,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-tab-list {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    width: var(--mth-control-size);
+    height: var(--mth-control-size);
+    margin: var(--mth-control-margin);
+    padding: var(--mth-control-padding);
+    color: var(--mth-control-color);
+    background: var(--mth-control-bg);
+    border: var(--mth-control-border);
+    border-radius: var(--mth-control-radius);
+    opacity: var(--mth-control-opacity);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-new-tab {
+    display: var(--mth-new-tab-display);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-tab-list {
+    display: var(--mth-tab-list-display);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-new-tab:hover,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-tab-list:hover {
+    color: var(--mth-control-hover-color);
+    background: var(--mth-control-hover-bg);
+    opacity: var(--mth-control-hover-opacity);
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-new-tab svg,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-tab-list svg {
+    width: var(--mth-control-icon-size);
+    height: var(--mth-control-icon-size);
+    stroke-width: var(--mth-control-stroke-width);
+}
+
+/* 键盘焦点 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header:focus-visible,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-close-button:focus-visible,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-new-tab:focus-visible,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-tab-list:focus-visible {
+    outline: var(--mth-focus-outline);
+    outline-offset: var(--mth-focus-outline-offset);
+}
+
+/* 状态过渡动画 */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-title,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-icon,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-inner-close-button,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-new-tab,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-tab-list {
+    transition-property: var(--mth-transition-properties);
+    transition-duration: var(--mth-transition-duration);
+    transition-timing-function: var(--mth-transition-easing);
+}

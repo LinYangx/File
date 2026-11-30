@@ -1,0 +1,4 @@
+/* 编辑任意属性值时,隐藏建议弹窗 */
+body:has(.metadata-property-value :focus) .suggestion-container {
+  display: none !important;
+}

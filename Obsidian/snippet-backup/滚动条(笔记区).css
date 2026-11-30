@@ -1,0 +1,106 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+:root {
+  /* 滚动条整体占位宽度 */
+  --note-scrollbar-width: 12px;
+
+  /* 滚动条位置 */
+  --note-scrollbar-position: ltr;     /* rtl则左,ltr则右 */
+
+  /* 轨道 */
+  --note-scrollbar-track-bg: transparent;
+  --note-scrollbar-track-radius: 0px;
+
+  /* 滑块颜色：默认、悬停、按下 */
+  --note-scrollbar-thumb-bg: hsla(0, 0%, 20%, 0.99);
+  --note-scrollbar-thumb-hover-bg: hsla(0, 0%, 20%, 0.99);
+  --note-scrollbar-thumb-active-bg: hsla(0, 0%, 20%, 0.99);
+
+  /* 滑块形状 */
+  --note-scrollbar-thumb-radius: 0px;
+  --note-scrollbar-thumb-min-height: 48px;
+
+  /*
+   * 滑块透明边框：用于制造左右留白。
+   * 滑块视觉粗细 ≈ 滚动条宽度 - 2 × 边框宽度。
+   * 例如：14px - 2 × 4px = 6px。
+   */
+  --note-scrollbar-thumb-border-width: 1px;
+  --note-scrollbar-thumb-border-color: transparent;
+}
+
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/*
+ * 匹配范围：
+ * .workspace-split.mod-root                  主工作区，排除左右侧栏
+ * [data-type="markdown"]                     Markdown 笔记
+ * .cm-scroller                               源码模式、实时预览
+ * .markdown-preview-view                     阅读模式
+ */
+
+/* 滚动条位置： rtl 将原生垂直滚动条移至滚动容器左侧 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view) {
+  direction: var(--note-scrollbar-position);
+}
+
+/* 仅移动滚动条，正文始终保持从左到右的排版方向 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view) > * {
+  direction: ltr;
+}
+
+/* 垂直滚动条宽度 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view)::-webkit-scrollbar:vertical {
+  width: var(--note-scrollbar-width);
+}
+
+/* 滚动条轨道 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view)::-webkit-scrollbar-track:vertical {
+  background: var(--note-scrollbar-track-bg);
+  border-radius: var(--note-scrollbar-track-radius);
+}
+
+/* 滚动条滑块 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view)::-webkit-scrollbar-thumb:vertical {
+  min-height: var(--note-scrollbar-thumb-min-height);
+  background-color: var(--note-scrollbar-thumb-bg);
+  background-clip: padding-box;
+  border: var(--note-scrollbar-thumb-border-width)
+          solid
+          var(--note-scrollbar-thumb-border-color);
+  border-radius: var(--note-scrollbar-thumb-radius);
+}
+
+/* 鼠标悬停滑块 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view)::-webkit-scrollbar-thumb:vertical:hover {
+  background-color: var(--note-scrollbar-thumb-hover-bg);
+}
+
+/* 鼠标按下并拖动滑块 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view)::-webkit-scrollbar-thumb:vertical:active {
+  background-color: var(--note-scrollbar-thumb-active-bg);
+}
+
+/* 隐藏滚动条上下箭头按钮 */
+.workspace-split.mod-root
+.workspace-leaf-content[data-type="markdown"]
+:is(.cm-scroller, .markdown-preview-view)::-webkit-scrollbar-button:vertical {
+  display: none;
+}

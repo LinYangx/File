@@ -1,0 +1,145 @@
+/* ======================================================================
+   变量区
+   ====================================================================== */
+body {
+  /* ---------- 顶部标签栏 ---------- */
+  --rb-tabbar-bg:        hsl(0, 0%, 10%);             /* 三处标签栏的统一底色 */
+  --rb-tabbar-left-bg:   var(--rb-tabbar-bg);         /* 左侧边栏 */
+  --rb-tabbar-right-bg:  var(--rb-tabbar-bg);         /* 右侧边栏 */
+  --rb-tabbar-main-bg:   var(--rb-tabbar-bg);         /* 正文区 */
+  /* ---------- 左侧边栏 ---------- */
+  --rb-left-bg:          hsl(0, 0%, 5%);              /* 左侧边栏主体 */
+  --rb-ribbon-bg:        var(--rb-left-bg);           /* 左侧功能区 */
+  --rb-vault-bg:         var(--rb-left-bg);           /* 左下角仓库信息栏 */
+  /* ---------- 右侧边栏 ---------- */
+  --rb-right-bg:         hsl(0, 0%, 5%);
+  /* ---------- 标签按钮自身底色 ---------- */
+  --rb-tab-active-bg:    var(--background-primary);   /* 当前选中标签 */
+  --rb-tab-inactive-bg:  transparent;                 /* 未选中标签 */
+  /* ---------- 纹理 ---------- */
+  --rb-tex-line:   rgba(255, 255, 255, 0.05);  /* 纹理强度 */
+  --rb-tex-width:  1px;                        /* 线宽 */
+  --rb-tex-gap:    8px;                        /* 线间距 */
+  --rb-tex-angle:  90deg;                      /* 角度 */
+  --rb-tex-attach: scroll;                     /* scroll：避免滚动层截断；fixed：跨区域连续对齐 */
+}
+
+
+/* ==========================================================================
+   规则区
+   ========================================================================== */
+/* ==================== 顶部标签栏 ==================== */
+/* 左侧边栏顶部标签栏 */
+.workspace-split.mod-left-split .workspace-tab-header-container {
+  background-color: var(--rb-tabbar-left-bg);
+}
+
+/* 右侧边栏顶部标签栏 */
+.workspace-split.mod-right-split .workspace-tab-header-container {
+  background-color: var(--rb-tabbar-right-bg);
+}
+
+/* 正文区顶部标签栏 */
+.workspace-split.mod-root .workspace-tab-header-container {
+  background-color: var(--rb-tabbar-main-bg);
+}
+
+/* 标签栏内部构件保持透明,防止遮挡上述底色 */
+.workspace-tab-header-container-inner,
+.workspace-tab-header-spacer,
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list,
+.sidebar-toggle-button {
+  background-color: transparent;
+}
+
+/* 正文区顶部标题栏 */
+.workspace-split.mod-root .view-header {
+  background-color: var(--rb-view-header-bg);
+}
+
+.workspace-split.mod-root .view-header-title-container,
+.workspace-split.mod-root .view-header-nav-buttons,
+.workspace-split.mod-root .view-actions {
+  background-color: transparent;
+}
+
+/* ==================== 左侧边栏 ==================== */
+.workspace-split.mod-left-split,
+.workspace-split.mod-left-split .workspace-tabs,
+.workspace-split.mod-left-split .workspace-tab-container,
+.workspace-split.mod-left-split .workspace-leaf,
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-left-split .view-content,
+.workspace-split.mod-left-split .view-header,
+.workspace-split.mod-left-split .nav-files-container,
+.workspace-split.mod-left-split .search-result-container,
+.workspace-split.mod-left-split .workspace-sidedock-empty-state {
+  background-color: var(--rb-left-bg);
+}
+
+/* 左侧功能区 */
+.workspace-ribbon.mod-left,
+.workspace-ribbon.mod-left::before {
+  background-color: var(--rb-ribbon-bg);
+}
+
+/* 左下角仓库信息栏 */
+.workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+  background-color: var(--rb-vault-bg);
+}
+
+/* ==================== 右侧边栏 ==================== */
+.workspace-split.mod-right-split,
+.workspace-split.mod-right-split .workspace-tabs,
+.workspace-split.mod-right-split .workspace-tab-container,
+.workspace-split.mod-right-split .workspace-leaf,
+.workspace-split.mod-right-split .workspace-leaf-content,
+.workspace-split.mod-right-split .view-content,
+.workspace-split.mod-right-split .view-header,
+.workspace-split.mod-right-split .search-result-container,
+.workspace-split.mod-right-split .workspace-sidedock-empty-state {
+  background-color: var(--rb-right-bg);
+}
+
+/* ==================== 纹理 ==================== */
+body {
+  /* 单向渐变：避免 scroll 下双向渐变错位，导致纹理密度翻倍 */
+  --rb-tex-image:
+    repeating-linear-gradient(var(--rb-tex-angle),
+      var(--rb-tex-line) 0 var(--rb-tex-width), transparent var(--rb-tex-width) var(--rb-tex-gap));
+}
+
+/* 顶部标签栏 */
+.workspace-split.mod-left-split  .workspace-tab-header-container,
+.workspace-split.mod-right-split .workspace-tab-header-container,
+.workspace-split.mod-root        .workspace-tab-header-container,
+.workspace-split.mod-root        .view-header,
+
+/* 左侧边栏 */
+.workspace-ribbon.mod-left,
+.workspace-ribbon.mod-left::before,
+.workspace-split.mod-left-split,
+.workspace-split.mod-left-split .workspace-tabs,
+.workspace-split.mod-left-split .workspace-tab-container,
+.workspace-split.mod-left-split .workspace-leaf,
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-left-split .view-content,
+.workspace-split.mod-left-split .view-header,
+.workspace-split.mod-left-split .nav-files-container,
+.workspace-split.mod-left-split .search-result-container,
+.workspace-split.mod-left-split .workspace-sidedock-vault-profile,
+
+/* 右侧边栏 */
+.workspace-split.mod-right-split,
+.workspace-split.mod-right-split .workspace-tabs,
+.workspace-split.mod-right-split .workspace-tab-container,
+.workspace-split.mod-right-split .workspace-leaf,
+.workspace-split.mod-right-split .workspace-leaf-content,
+.workspace-split.mod-right-split .view-content,
+.workspace-split.mod-right-split .view-header,
+.workspace-split.mod-right-split .search-result-container,
+.workspace-split.mod-right-split .workspace-sidedock-empty-state {
+  background-image: var(--rb-tex-image);
+  background-attachment: var(--rb-tex-attach);
+}

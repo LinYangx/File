@@ -1,0 +1,62 @@
+body {
+    /* 亮度 / 颜色 */
+    --fenc-alpha: 70%;            /* 常态强度 0%-100% */
+    --fenc-alpha-hover: 100%;     /* 悬停强度 */
+    --fenc-alpha-active: 100%;    /* 选中强度 */
+    --fenc-brightness-dark: 1;    /* 深色主题亮度滤镜,>1 更亮 */
+    --fenc-brightness-light: 1;   /* 浅色主题亮度滤镜,<1 更深 */
+    /* --fenc-color 不在此声明,缺省使用 var(--text-muted),见下方规则 */
+
+    /* 字体 / 位置 */
+    --fenc-font-size: 0.8em;
+    --fenc-font-weight: 400;
+    --fenc-margin-right: -4px;
+
+    /* 徽章背景 */
+    --fenc-bg-alpha: 0%;          /* 0% 即无背景 */
+    --fenc-radius: 4px;
+    --fenc-pad-x: 4px;
+    --fenc-pad-y: 2px;
+
+    /* 过渡时间 */
+    --fenc-transition: 100ms;
+}
+
+/* 按主题选择亮度滤镜 */
+body.theme-light { --fenc-brightness: var(--fenc-brightness-light); }
+body.theme-dark  { --fenc-brightness: var(--fenc-brightness-dark); }
+
+/* 基础样式(普通文件夹 + 根目录行) */
+body .nav-folder-title[data-count]::after,
+body .oz-explorer-root-nav-folder-title[data-count]::after {
+    /* 不支持 color-mix 的旧版本先回退为纯色 */
+    color: var(--fenc-color, var(--text-muted));
+    color: color-mix(in srgb, var(--fenc-color, var(--text-muted)) var(--fenc-alpha), transparent);
+
+    filter: brightness(var(--fenc-brightness, 1));
+    font-size: var(--fenc-font-size);
+    font-weight: var(--fenc-font-weight);
+    font-variant-numeric: tabular-nums;
+    margin-right: var(--fenc-margin-right);
+    padding: var(--fenc-pad-y) var(--fenc-pad-x);
+    border-radius: var(--fenc-radius);
+    background-color: color-mix(in srgb, var(--fenc-color, var(--text-muted)) var(--fenc-bg-alpha), transparent);
+
+    /* 注意:必须保留 opacity 过渡,插件靠它淡出"已展开文件夹"的数字 */
+    transition:
+        opacity var(--fenc-transition) ease-in-out,
+        color var(--fenc-transition) ease-in-out,
+        background-color var(--fenc-transition) ease-in-out;
+}
+
+/* 鼠标悬停 */
+body .nav-folder-title[data-count]:hover::after,
+body .oz-explorer-root-nav-folder-title[data-count]:hover::after {
+    color: color-mix(in srgb, var(--fenc-color, var(--text-muted)) var(--fenc-alpha-hover), transparent);
+}
+
+/* 当前选中 / 聚焦的文件夹 */
+body .nav-folder-title.is-active[data-count]::after,
+body .nav-folder-title.has-focus[data-count]::after {
+    color: color-mix(in srgb, var(--fenc-color, var(--text-muted)) var(--fenc-alpha-active), transparent);
+}

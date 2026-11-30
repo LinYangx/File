@@ -1,0 +1,9 @@
+.status-bar .status-bar-item.plugin-obsidian-grandfather {
+  /* 亮度：1 为全亮，想稍暗可改为 0.8 */
+  --time-brightness: 1;
+
+  filter: brightness(4);
+  opacity: var(--time-brightness);
+  font-weight: 1000; /* 稍微加粗，显得更醒目；不需要可删除 */
+  transition: opacity 0.2s ease;
+}

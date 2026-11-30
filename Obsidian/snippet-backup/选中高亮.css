@@ -1,0 +1,18 @@
+/* 编辑器内文字选中背景色 */
+.cm-editor .cm-selectionBackground,
+.cm-editor .cm-content ::selection {
+    background-color: rgba(160, 70, 70, 0.55) !important;
+    color: #ffffff !important;
+}
+
+/* 阅读模式下选中背景色 */
+.markdown-preview-view ::selection {
+    background-color: rgba(160, 70, 70, 0.55) !important;
+    color: #ffffff !important;
+}
+
+/* 通用兜底 */
+::selection {
+    background-color: rgba(160, 70, 70, 0.55) !important;
+    color: #ffffff !important;
+}

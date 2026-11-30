@@ -1,0 +1,59 @@
+body {
+  background-image: url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1472&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* 把 Minimal 的背景变量设为透明 */
+body.theme-dark,
+body.theme-light {
+  --background-primary: transparent !important;
+  --background-secondary: transparent !important;
+  --background-primary-alt: transparent !important;
+  --background-secondary-alt: transparent !important;
+  --tab-container-background: transparent !important;
+  --titlebar-background: transparent !important;
+  --titlebar-background-focused: transparent !important;
+}
+
+/* 其余容器强制透明 */
+.app-container,
+.horizontal-main-container,
+.workspace,
+.workspace-split,
+.workspace-tabs,
+.workspace-tab-container,
+.workspace-tab-header-container,
+.workspace-ribbon,
+.workspace-leaf-content,
+.view-header,
+.view-content,
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view {
+  background: transparent !important;
+}
+
+/* 给正文区加半透明遮罩，保证文字清晰（数值越大越暗） */
+.workspace-leaf-content {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 弹窗类元素的实心背景色 */
+body.theme-dark {
+  --solid-bg: #111111;
+}
+body.theme-light {
+  --solid-bg: #ffffff;
+}
+
+/* 命令面板、快速切换器、设置弹窗、右键菜单、悬浮预览等 */
+.prompt,
+.modal,
+.suggestion-container,
+.menu,
+.popover,
+.tooltip {
+  background: var(--solid-bg) !important;
+}

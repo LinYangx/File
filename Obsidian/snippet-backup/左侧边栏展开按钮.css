@@ -1,0 +1,38 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+:root {
+    /* 左侧边栏标签头的左侧留白 */
+    --left-sidebar-tab-header-padding-left: 24px;
+    /* 主编辑区原生水平标签栏的左端留白 */
+    --main-editor-tab-header-padding-left: 32px;
+    /* 左侧边栏展开／收起按钮的位置与层级 */
+    --left-sidebar-toggle-top: 0.03em;
+    --left-sidebar-toggle-left: 3px;
+    --left-sidebar-toggle-margin: 0;
+    --left-sidebar-toggle-z-index: 20;
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* 仅为左侧边栏的标签头留出空间，不影响右侧边栏 */
+.workspace-split.mod-left-split .workspace-tab-header-container {
+    box-sizing: border-box;
+    padding-left: var(--left-sidebar-tab-header-padding-left) !important;
+}
+
+/* 为主编辑区的原生水平标签栏左端留出空间，避免按钮与标题重叠 */
+.workspace-split.mod-root .workspace-tab-header-container {
+    box-sizing: border-box;
+    padding-left: var(--main-editor-tab-header-padding-left) !important;
+}
+
+/* 固定左侧边栏展开／收起按钮的位置 */
+.sidebar-toggle-button.mod-left {
+    position: fixed !important;
+    top: var(--left-sidebar-toggle-top) !important;
+    left: var(--left-sidebar-toggle-left) !important;
+    margin: var(--left-sidebar-toggle-margin) !important;
+    z-index: var(--left-sidebar-toggle-z-index);
+}

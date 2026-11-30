@@ -1,0 +1,125 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+body {
+  /* 标题栏上方分割线 */
+  --custom-callout-border-top-width: 0px;
+  /* 标题栏上下留白 */
+  --custom-callout-title-padding-top: 1px;
+  --custom-callout-title-padding-bottom: 1px;
+  --custom-callout-title-line-height: var(--line-height-tight);
+  /* 标题与笔记区左缘的距离 */
+  --custom-callout-title-offset-left: -24px;        /* 负值则左移,正值则右移 */
+  /* 内容区与笔记区左缘的距离 */
+  --custom-callout-content-offset-left: -4px;       /* 负值则左移,正值则右移 */
+  /* 内容区上下留白 */
+  --custom-callout-content-padding-top: 0px;
+  --custom-callout-content-padding-bottom: 0px;
+  /* 内容区下方分割线 */
+  --custom-callout-content-divider-color: var(--hr-color);
+  --custom-callout-content-divider-thickness: var(--hr-thickness);
+  --custom-callout-content-divider-style: solid;
+  --custom-callout-content-divider-width: 100%;
+  --custom-callout-content-divider-margin-top: 4px;
+  --custom-callout-content-divider-margin-bottom: 10px;
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* ======================================================================
+   外层容器
+   ====================================================================== */
+/* 移除上下 padding,并固定顶部边框宽度。
+ * 折叠与展开共用同一盒模型,避免标题被外层 padding 或边框向下推 */
+body .markdown-rendered .callout,
+body .markdown-rendered .callout.is-collapsed,
+body .markdown-rendered .callout:not(.is-collapsed) {
+  display: flow-root !important;
+  box-sizing: border-box;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-top-width: var(--custom-callout-border-top-width) !important;
+}
+
+/* ======================================================================
+   标题栏
+   ====================================================================== */
+/* 标题栏是唯一控制标题上下留白的盒子;
+ * max() 将正值交给 padding；min() 将负值交给 margin;
+ * 不可折叠、折叠与展开状态使用相同规则,保持零位移;
+ * 标题栏整体横向平移,确保图标、标题文字与折叠箭头同步移动 */
+body .markdown-rendered .callout > .callout-title,
+body .markdown-rendered .callout.is-collapsed > .callout-title,
+body .markdown-rendered .callout:not(.is-collapsed) > .callout-title {
+  box-sizing: border-box;
+  margin-top: min(0px, var(--custom-callout-title-padding-top)) !important;
+  margin-bottom: min(0px, var(--custom-callout-title-padding-bottom)) !important;
+  padding-top: max(0px, var(--custom-callout-title-padding-top)) !important;
+  padding-bottom: max(0px, var(--custom-callout-title-padding-bottom)) !important;
+  border-top-width: 0 !important;
+  line-height: var(--custom-callout-title-line-height) !important;
+  align-items: center !important;
+  transform: translateX(var(--custom-callout-title-offset-left)) !important;
+}
+
+/* 图标、标题文字、折叠箭头共用行高和垂直对齐基准 */
+body .markdown-rendered .callout > .callout-title > .callout-icon,
+body .markdown-rendered .callout > .callout-title > .callout-title-inner,
+body .markdown-rendered .callout > .callout-title > .callout-fold {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  line-height: inherit !important;
+  align-self: center !important;
+}
+
+/* ======================================================================
+   内容区
+   ====================================================================== */
+/* 普通、折叠与展开状态共用完全相同的水平盒模型和平移量;
+ * transform 不参与文档流布局,切换状态时不会引入额外位移 */
+body .markdown-rendered .callout > .callout-content,
+body .markdown-rendered .callout.is-collapsed > .callout-content,
+body .markdown-rendered .callout:not(.is-collapsed) > .callout-content {
+  box-sizing: border-box;
+  margin-top: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 0 !important;
+  margin-left: 0 !important;
+  transform: translateX(var(--custom-callout-content-offset-left)) !important;
+}
+
+/* flow-root 建立独立块级格式化上下文,配合首尾子元素的外边距重置,
+ * 避免外边距折叠后穿过内容区并反推标题栏位置 */
+body .markdown-rendered .callout:not(.is-collapsed) > .callout-content {
+  display: flow-root !important;
+  padding-top: var(--custom-callout-content-padding-top) !important;
+  padding-bottom: var(--custom-callout-content-padding-bottom) !important;
+}
+
+/* 清除内容区首尾子元素的外边距,防止额外位移 */
+body .markdown-rendered .callout > .callout-content > :first-child {
+  margin-top: 0 !important;
+}
+
+body .markdown-rendered .callout > .callout-content > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 底部分割线仅属于展开态,不参与折叠态的标题盒模型计算 */
+body .markdown-rendered .callout:not(.is-collapsed) > .callout-content::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: var(--custom-callout-content-divider-width);
+  height: 0;
+  margin-top: var(--custom-callout-content-divider-margin-top);
+  margin-right: auto;
+  margin-bottom: var(--custom-callout-content-divider-margin-bottom);
+  margin-left: auto;
+  border-top:
+    var(--custom-callout-content-divider-thickness)
+    var(--custom-callout-content-divider-style)
+    var(--custom-callout-content-divider-color);
+  pointer-events: none;
+}

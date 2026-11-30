@@ -1,0 +1,45 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+:root {
+  /* 原生标签组 */
+  --file-list-native-tabs-order: 1;               /* 排列顺序 */
+  --file-list-native-tabs-flex-grow: 1;        /* 剩余空间的占用比例 */
+  --file-list-native-tabs-flex-shrink: 1;       /* 空间不足时的收缩比例 */
+  --file-list-native-tabs-flex-basis: auto;   /* 分配剩余空间前的初始尺寸 */
+  --file-list-native-tabs-min-width: 0;       /* 最小宽度 */
+  --file-list-native-tabs-justify-content: flex-start;    /* 标签的水平对齐方式 */
+
+  /* Sidebar Layouts 插件按钮组 */
+  --file-list-plugin-buttons-order: 2; /* 排列顺序 */
+  --file-list-plugin-buttons-margin-inline-start: 3px;   /* 按钮组的左侧间距 */
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* 原生标签组：排在最前,并占据剩余空间,使插件按钮靠右。 */
+body:not(.is-phone)
+.workspace-split.mod-left-split
+.workspace-tab-header-container.sl-hosts-buttons-left
+> .workspace-tab-header-container-inner {
+  order: var(--file-list-native-tabs-order);
+  flex: var(--file-list-native-tabs-flex-grow)
+    var(--file-list-native-tabs-flex-shrink)
+    var(--file-list-native-tabs-flex-basis);
+  min-width: var(--file-list-native-tabs-min-width);
+
+  /* 覆盖插件默认的 flex-end,让原生标签从左侧开始排列。 */
+  justify-content: var(--file-list-native-tabs-justify-content);
+}
+
+/* Sidebar Layouts 按钮组：排在原生标签之后。 */
+body:not(.is-phone)
+.workspace-split.mod-left-split
+.workspace-tab-header-container.sl-hosts-buttons-left
+> .sl-button-strip.sl-header-buttons[data-side="left"] {
+  order: var(--file-list-plugin-buttons-order);
+
+  /* 插件在 DOM 中仍将按钮组放在最前,这里恢复视觉上的左侧间距。 */
+  margin-inline-start: var(--file-list-plugin-buttons-margin-inline-start);
+}

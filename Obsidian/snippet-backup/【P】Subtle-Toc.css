@@ -1,0 +1,51 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+.subtle-toc-minimap {
+  /* 布局 */
+  --toc-line-spacing: 10px;        /* 线条间距 */
+  --toc-line-offset-x: 10px;      /* 水平偏移：右(+)左(-) */
+  --toc-line-offset-y: -30px;        /* 垂直偏移：下(+)上(-) */
+
+  /* 普通线条 */
+  --toc-line-height: 3px;            /* 粗细 */
+  --toc-line-color: var(--text-muted);
+  --toc-line-opacity: 0.65;
+  --toc-line-radius: 0;
+
+  /* 高亮线条 */
+  --toc-line-active-height: 5px;
+  --toc-line-active-color: var(--h2-block-bg);
+  --toc-line-active-opacity: 1;
+  --toc-line-active-shadow: 0 0 6px var(--toc-line-active-color);
+
+  /* 映射插件内置变量,确保覆盖插件设置 */
+  --toc-dash-h: var(--toc-line-height) !important;
+  --toc-gap: var(--toc-line-spacing) !important;
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* 线条区域：整体平移,不影响目录弹窗与任务徽标 */
+.subtle-toc-minimap {
+  transform: translate(
+    var(--toc-line-offset-x),
+    var(--toc-line-offset-y)
+  ) !important;
+}
+
+/* 普通线条 */
+.subtle-toc-minimap > * {
+  background-color: var(--toc-line-color) !important;
+  opacity: var(--toc-line-opacity) !important;
+  border-radius: var(--toc-line-radius) !important;
+}
+
+/* 高亮线条 */
+.subtle-toc-minimap > [class*="active"] {
+  height: var(--toc-line-active-height) !important;
+  background-color: var(--toc-line-active-color) !important;
+  opacity: var(--toc-line-active-opacity) !important;
+  box-shadow: var(--toc-line-active-shadow) !important;
+}

@@ -1,0 +1,14 @@
+/* 覆盖Obsidian默认圆角变量 */
+:root {
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+}
+
+/* 覆盖普通元素及伪元素 */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
