@@ -1,0 +1,312 @@
+/* ======================================================================
+   变量区
+   ====================================================================== */
+.quiet-outline {
+    /* ========== 网格与树布局 ========== */
+    --qo-grid-size: 16px;                         /* 单元格大小 */
+    --qo-grid-line: 0px;                          /* 网格线粗细 */
+    --qo-grid-fill-strength: 100%;                /* 网格填充色浓度 */
+    --qo-level-indent: 8px;                       /* 层级递进 */
+    --custom-line-gap: 0px;                       /* 节点行间距 */
+
+    /* ========== 箭头 ========== */
+    --qo-arrow-size: 14px;                        /* 箭头大小 */
+    --qo-arrow-color: #000;                       /* 箭头颜色 */
+    --qo-arrow-text-gap: 2px;                     /* 箭头与标题间距 */
+    --qo-arrow-expanded-angle: 90deg;             /* 展开时旋转角度 */
+
+    /* ========== 标题颜色 ========== */
+    --h1-color: var(--h1-block-bg);
+    --h2-color: var(--h2-block-bg);
+    --h3-color: var(--h3-block-bg);
+    --h4-color: var(--h4-block-bg);
+    --h5-color: var(--h5-block-bg);
+    --h6-color: #888;
+
+    /* ========== 无子标题的行 ========== */
+    --qo-leaf-fill: #999;                         /* 填充颜色 */
+    --qo-leaf-line-width: 4px;                    /* 线条粗细 */
+
+    /* ==================== 层级切换器：轨道与滑块 ==================== */
+    --qo-level-slider-thickness: 8px;             /* 色带粗细 */
+    --qo-level-slider-handle-size: 14px;          /* 滑块大小 */
+    --qo-level-slider-handle-color: #fff;         /* 滑块颜色 */
+    --qo-level-slider-handle-radius: 0px;           /* 滑块圆角 */
+    --qo-level-slider-track-radius: 0px;            /* 轨道圆角 */
+    --qo-level-slider-track: linear-gradient(
+        to right,
+        var(--h1-color) 0% 20%,
+        var(--h2-color) 20% 40%,
+        var(--h3-color) 40% 60%,
+        var(--h4-color) 60% 80%,
+        var(--h5-color) 80% 100%
+    );
+
+    /* ========== 滑块内的层级数字 ========== */
+    --qo-level-label-color: #000;                 /* 数字颜色 */
+    --qo-level-label-font-size: 13px;             /* 数字大小 */
+    --qo-level-label-font-weight: 600;            /* 数字字重 */
+    --qo-level-label-line-height: 1;              /* 数字行高 */
+    --qo-level-label-letter-spacing: 0;           /* 数字字间距 */
+    --qo-level-label-value-offset: 1;             /* 显示值偏移：1=原始值+1，-1=原始值-1，0=原始值 */
+    --qo-level-label-offset-x: -0.2px;            /* 左(+)右(-) */
+    --qo-level-label-offset-y: -0.1px;            /* 上(-)下(+) */
+
+    /* ========== 滑块外缘及交互状态 ========== */
+    --qo-level-slider-shadow: 0 0 0 0 rgb(0 0 0 / 35%);
+    --qo-level-slider-shadow-hover: 0 0 0 0 rgb(255 255 255 / 18%);
+    --qo-level-slider-shadow-focus: 0 0 0 0 rgb(255 255 255 / 22%);
+    --qo-level-slider-shadow-active: 0 0 0 0 rgb(255 255 255 / 22%);
+
+    /* ========== 动效 ========== */
+    --qo-motion-duration: 150ms;
+    --qo-motion-timing: ease;
+}
+
+
+/* ======================================================================
+   规则区
+   ====================================================================== */
+/* ==================== 层级切换器 ==================== */
+.quiet-outline .n-slider {
+    /* 覆盖 Naive UI 写入的内联变量 */
+    --n-rail-height: var(--qo-level-slider-thickness) !important;
+    --n-handle-size: var(--qo-level-slider-handle-size) !important;
+    --n-handle-color: var(--qo-level-slider-handle-color) !important;
+    --n-handle-box-shadow: var(--qo-level-slider-shadow) !important;
+    --n-handle-box-shadow-hover: var(--qo-level-slider-shadow-hover) !important;
+    --n-handle-box-shadow-focus: var(--qo-level-slider-shadow-focus) !important;
+    --n-handle-box-shadow-active: var(--qo-level-slider-shadow-active) !important;
+}
+
+/* 彩色轨道：直接覆盖高度,避免内联样式导致粗细失效 */
+.quiet-outline .n-slider .n-slider-rail {
+    height: var(--qo-level-slider-thickness) !important;
+    background: var(--qo-level-slider-track) !important;
+    border-radius: var(--qo-level-slider-track-radius);
+}
+
+/* 隐藏默认单色填充,避免遮住彩色轨道 */
+.quiet-outline .n-slider .n-slider-rail__fill {
+    display: none !important;
+}
+
+/* 隐藏圆点刻度,保留逐级切换功能 */
+.quiet-outline .n-slider .n-slider-dots {
+    display: none !important;
+}
+
+/* 方角滑块 */
+.quiet-outline .n-slider .n-slider-handle {
+    border-radius: var(--qo-level-slider-handle-radius) !important;
+}
+
+/* 在滑块内显示当前标题层级（原始值 + 自定义偏移量） */
+.quiet-outline .n-slider .n-slider-handle-wrapper::after {
+    content: counter(level);
+    counter-reset: level attr(aria-valuenow type(<integer>), 0);
+    counter-increment: level var(--qo-level-label-value-offset);
+
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(
+        var(--qo-level-label-offset-x),
+        var(--qo-level-label-offset-y)
+    );
+
+    color: var(--qo-level-label-color);
+    font-size: var(--qo-level-label-font-size);
+    font-weight: var(--qo-level-label-font-weight);
+    line-height: var(--qo-level-label-line-height);
+    letter-spacing: var(--qo-level-label-letter-spacing);
+    pointer-events: none;
+}
+
+/* 隐藏标题数量弹框。
+   Naive UI 默认将弹框 Teleport 到 body，不能用 .quiet-outline 后代选择器；
+   通过 :has() 关联当前滑块，仅在其悬停、聚焦或拖动时隐藏，避免影响其他滑块。 */
+body:has(.quiet-outline .n-slider:is(:hover, :focus-within, .n-slider--active))
+    .v-binder-follower-container
+    .n-slider-handle-indicator {
+    display: none !important;
+}
+
+/* 兼容提示层未 Teleport 到 body 的情况 */
+.quiet-outline .n-slider-handle-indicator {
+    display: none !important;
+}
+
+
+/* ==================== 标题层级颜色 ==================== */
+.quiet-outline .n-tree-node.level-1 {
+    --qo-grid-color: var(--h1-color);
+}
+
+.quiet-outline .n-tree-node.level-2 {
+    --qo-grid-color: var(--h2-color);
+}
+
+.quiet-outline .n-tree-node.level-3 {
+    --qo-grid-color: var(--h3-color);
+}
+
+.quiet-outline .n-tree-node.level-4 {
+    --qo-grid-color: var(--h4-color);
+}
+
+.quiet-outline .n-tree-node.level-5 {
+    --qo-grid-color: var(--h5-color);
+}
+
+.quiet-outline .n-tree-node.level-6 {
+    --qo-grid-color: var(--h6-color);
+}
+
+
+/* ==================== 树布局与层级缩进 ==================== */
+.quiet-outline .n-tree {
+    padding-inline: 0 !important;
+}
+
+.quiet-outline .n-tree .n-tree-node-wrapper {
+    padding: 0 !important;
+    margin-bottom: var(--custom-line-gap) !important;
+}
+
+.quiet-outline .n-tree .n-tree-node {
+    position: relative;
+}
+
+.quiet-outline .n-tree .n-tree-node-indent {
+    width: var(--qo-level-indent) !important;
+}
+
+.quiet-outline .n-tree .n-tree-node-indent::after {
+    right: calc(var(--qo-level-indent) / 2);
+}
+
+.quiet-outline .n-tree .n-tree-node .n-tree-node-content {
+    min-height: var(--qo-grid-size) !important;
+    padding-left: var(--qo-arrow-text-gap) !important;
+}
+
+
+/* ==================== 箭头：尺寸、颜色、旋转 ==================== */
+.quiet-outline
+    .n-tree-node
+    > .n-tree-node-switcher
+    > .n-tree-node-switcher__icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    color: var(
+        --qo-arrow-color,
+        var(--qo-grid-color, var(--text-normal))
+    ) !important;
+
+    transform: none !important;
+}
+
+/* 覆盖 Icon 组件写入的内联 font-size */
+.quiet-outline .n-tree-node-switcher__icon .xicon {
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--qo-arrow-size) !important;
+    height: var(--qo-arrow-size) !important;
+    font-size: var(--qo-arrow-size) !important;
+    line-height: 1 !important;
+}
+
+.quiet-outline .n-tree-node-switcher__icon .xicon svg {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+
+    transform: none;
+    transform-origin: 50% 50% !important;
+    transition: transform var(--qo-motion-duration) var(--qo-motion-timing);
+}
+
+/* 展开时只旋转 SVG,不改变单元格 */
+.quiet-outline
+    .n-tree-node-switcher--expanded
+    .n-tree-node-switcher__icon
+    .xicon
+    svg {
+    transform: rotate(var(--qo-arrow-expanded-angle)) !important;
+}
+
+
+/* ==================== 固定正方形箭头单元格 ==================== */
+.quiet-outline .n-tree .n-tree-node > .n-tree-node-switcher {
+    /* 视觉上移到所有缩进之前 */
+    order: -1;
+
+    box-sizing: border-box;
+    flex: 0 0 var(--qo-grid-size) !important;
+    width: var(--qo-grid-size) !important;
+    min-width: var(--qo-grid-size) !important;
+    max-width: var(--qo-grid-size) !important;
+    height: var(--qo-grid-size) !important;
+    min-height: var(--qo-grid-size) !important;
+    max-height: var(--qo-grid-size) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+
+    /* 右侧为标题分割线,底部及左侧为相邻单元格分割线 */
+    border-style: solid;
+    border-color: var(--qo-grid-color, var(--text-muted));
+    border-width:
+        0
+        var(--qo-grid-line)
+        var(--qo-grid-line)
+        var(--qo-grid-line);
+
+    /* 第一行作为不支持 color-mix() 时的回退 */
+    background-color: transparent;
+    background-color: color-mix(
+        in srgb,
+        var(--qo-grid-color, var(--text-muted))
+            var(--qo-grid-fill-strength),
+        transparent
+    );
+
+    /* 阻止 Naive UI 旋转整个单元格 */
+    transform: none !important;
+    transition:
+        background-color var(--qo-motion-duration) var(--qo-motion-timing),
+        border-color var(--qo-motion-duration) var(--qo-motion-timing);
+}
+
+/* 补齐第一行顶部边框 */
+.quiet-outline
+    .n-tree
+    > .n-tree-node-wrapper:first-child
+    > .n-tree-node
+    > .n-tree-node-switcher {
+    border-top-width: var(--qo-grid-line);
+}
+
+
+/* ======================================================================
+   减少动画
+   ====================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .quiet-outline .n-tree-node-switcher__icon .xicon svg {
+        transition: none;
+    }
+}
