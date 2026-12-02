@@ -1,0 +1,543 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+body {
+  /* ========================================
+   通用值
+   ======================================== */
+  /* 图标粗细 */
+  --callout-icon-stroke-width-default: 2.5px;
+  /* 图标水平偏移 */
+  --callout-icon-offset-x: 0em;     /* 负值左偏,正值右偏 */
+  /* 图标垂直偏移 */
+  --callout-icon-offset-y: 0.05em;  /* 正值向上,负值向下 */
+  /* 标题文字水平偏移 */
+  --callout-title-offset-x: 0px;    /* 负值左偏,正值右偏 */
+  /* 折叠箭头水平偏移 */
+  --callout-fold-offset-x: 0px;     /* 负值左偏,正值右偏 */
+
+  /* ========================================
+   note
+   ======================================== */
+  --note-title-color: hsl(220, 100%, 60%);
+  --note-bg-color: hsla(220, 100%, 60%, 0.15);
+  --note-icon-display: flex;
+  --note-icon-color: var(--note-title-color);
+  --note-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   abstract/summary/tldr
+   ======================================== */
+  --abstract-title-color: hsl(200, 100%, 50%);
+  --abstract-bg-color: hsla(200, 100%, 50%, 0.15);
+  --abstract-icon: lucide-receipt-text;
+  --abstract-icon-display: flex;
+  --abstract-icon-color: var(--abstract-title-color);
+  --abstract-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   info
+   ======================================== */
+  --info-title-color: #666;
+  --info-bg-color: #000;
+  --info-icon: lucide-message-square-text;
+  --info-icon-display: flex;
+  --info-icon-color: var(--info-title-color);
+  --info-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   todo
+   ======================================== */
+  --todo-title-color: hsl(190, 100%, 40%);
+  --todo-bg-color: hsla(190, 100%, 40%, 0.15);
+  --todo-icon-display: flex;
+  --todo-icon-color: var(--todo-title-color);
+  --todo-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   tip/hint/important
+   ======================================== */
+  --tip-title-color: hsl(170, 100%, 40%);
+  --tip-bg-color: hsla(170, 100%, 40%, 0.15);
+  --tip-icon-display: flex;
+  --tip-icon-color: var(--tip-title-color);
+  --tip-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   success/check/done
+   ======================================== */
+  --success-title-color: hsl(140, 90%, 40%);
+  --success-bg-color: hsla(140, 90%, 40%, 0.15);
+  --success-icon-display: flex;
+  --success-icon-color: var(--success-title-color);
+  --success-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   question/help/faq
+   ======================================== */
+  --question-title-color: hsl(30, 100%, 45%);
+  --question-bg-color: hsla(30, 100%, 45%, 0.15);
+  --question-icon-display: flex;
+  --question-icon-color: var(--question-title-color);
+  --question-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   warning/caution/attention
+   ======================================== */
+  --warning-title-color: hsl(30, 100%, 45%);
+  --warning-bg-color: hsla(30, 100%, 45%, 0.15);
+  --warning-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-exclamation-point preview-icon"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
+  --warning-icon-display: flex;
+  --warning-icon-color: var(--warning-title-color);
+  --warning-icon-stroke-width: var(--callout-icon-stroke-width-default);
+  --warning-icon-offset-x: 0.02em;
+
+  /* ========================================
+   failure/fail/missing
+   ======================================== */
+  --failure-title-color: hsl(350, 80%, 55%);
+  --failure-bg-color: hsla(350, 80%, 55%, 0.15);
+  --failure-icon-display: flex;
+  --failure-icon-color: var(--failure-title-color);
+  --failure-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   danger/error
+   ======================================== */
+  --danger-title-color: hsl(350, 80%, 55%);
+  --danger-bg-color: hsla(350, 80%, 55%, 0.15);
+  --danger-icon-display: flex;
+  --danger-icon-color: var(--danger-title-color);
+  --danger-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   bug
+   ======================================== */
+  --bug-title-color: hsl(350, 80%, 55%);
+  --bug-bg-color: hsla(350, 80%, 55%, 0.15);
+  --bug-icon-display: flex;
+  --bug-icon-color: var(--bug-title-color);
+  --bug-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   example
+   ======================================== */
+  --example-title-color: hsl(255, 80%, 60%);
+  --example-bg-color: hsl(255, 80%, 60%, 0.15);
+  --example-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 8H9.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5H15"/><path d="M9 12h4"/></svg>';
+  --example-icon-display: flex;
+  --example-icon-color: var(--example-title-color);
+  --example-icon-stroke-width: 2.1;
+  --example-icon-offset-y: 0em;
+  --example-icon-offset-x: -0.05em;
+  --example-title-offset-x: -0.2em;
+  --example-fold-offset-x: -4px;
+
+  /* ========================================
+   quote/cite
+   ======================================== */
+  --quote-title-color: hsl(0, 0%, 50%);
+  --quote-bg-color: hsl(0, 0%, 60%, 0.15);
+  --quote-icon-display: flex;
+  --quote-icon-color: var(--quote-title-color);
+  --quote-icon-stroke-width: var(--callout-icon-stroke-width-default);
+  
+/* ======================================================================
+   定制
+   ====================================================================== */
+   /* ========================================
+   chat
+   ======================================== */
+   --chat-title-color: #666;
+   --chat-bg-color: #000;
+   --chat-icon: lucide-scan-eye;
+   --chat-icon-display: none;
+   --chat-icon-color: var(--chat-title-color);
+   --chat-icon-stroke-width: 3;
+   
+   /* ========================================
+   thinking
+   ======================================== */
+   --thinking-title-color: #666;
+   --thinking-bg-color: #000;
+   --thinking-icon: lucide-brain;
+   --thinking-icon-display: flex;
+   --thinking-icon-color: var(--thinking-title-color);
+   --thinking-icon-stroke-width: var(--callout-icon-stroke-width-default);
+
+  /* ========================================
+   sentence
+   ======================================== */
+  --sentence-title-color: hsl(255, 80%, 60%);
+  --sentence-bg-color: hsl(255, 80%, 60%, 0.15);
+  --sentence-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-letter-s preview-icon"><path d="M14.5 8H11a2 2 0 100 4h2a2 2 0 110 4H9"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
+  --sentence-icon-display: flex;
+  --sentence-icon-color: var(--sentence-title-color);
+  --sentence-icon-stroke-width: 2;
+  --sentence-icon-offset-y: 0em;
+  --sentence-icon-offset-x: -0.05em;
+  --sentence-title-offset-x: -0.22em;
+  --sentence-fold-offset-x: -5px;
+  
+   /* ========================================
+   translation
+   ======================================== */
+   --translation-title-color: hsla(50, 100%, 50%, 0.77);
+   --translation-bg-color: hsl(0, 0%, 0%, 0);
+   --translation-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-letter-t preview-icon"><path d="M12 16V8"/><path d="M9 8h6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
+   --translation-icon-display: flex;
+   --translation-icon-color: var(--translation-title-color);
+  --translation-icon-stroke-width: 2.4;
+  --translation-icon-offset-y: 0em;
+  --translation-icon-offset-x: 0em;
+  --translation-title-offset-x: -0.12em;
+  --translation-fold-offset-x: -4px;
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* 图标通用规则
+   各类型规则会在 .callout-icon 上设置 --current-icon-color / --current-icon-stroke-width,
+   这里统一作用到 svg 上(直接写在 svg 上才能覆盖 Obsidian 自带的 color / stroke-width)。
+   未定义的类型(如自定义 callout)会回退到 Obsidian 默认值。 */
+.callout .callout-icon :is(.svg-icon, svg) {
+  color: var(--current-icon-color, rgb(var(--callout-color)));
+  stroke-width: var(--current-icon-stroke-width, var(--icon-stroke));
+  /* 图标偏移: 水平负值向左、正值向右; 垂直变量正值向上,而 translateY 正值向下,故取负 */
+  transform:
+    translateX(var(--callout-icon-offset-x, 0px))
+    translateY(calc(-1 * var(--callout-icon-offset-y, 0em)));
+}
+
+/* 标题文字水平偏移: 负值向左,正值向右 */
+.callout .callout-title-inner {
+  transform: translateX(var(--callout-title-offset-x, 0px));
+}
+
+/* 折叠箭头水平偏移: 负值向左,正值向右 */
+.callout .callout-fold {
+  transform: translateX(var(--callout-fold-offset-x, 0px));
+}
+
+/* ========================================
+   note
+   ======================================== */
+.callout[data-callout="note"] {
+  background-color: var(--note-bg-color);
+}
+.callout[data-callout="note"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--note-title-color);
+}
+.callout[data-callout="note"] .callout-icon {
+  display: var(--note-icon-display);
+  --current-icon-color: var(--note-icon-color);
+  --current-icon-stroke-width: var(--note-icon-stroke-width);
+}
+
+/* ========================================
+   abstract/summary/tldr
+   ======================================== */
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
+  background-color: var(--abstract-bg-color);
+  --callout-icon: var(--abstract-icon);
+}
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--abstract-title-color);
+}
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) .callout-icon {
+  display: var(--abstract-icon-display);
+  --current-icon-color: var(--abstract-icon-color);
+  --current-icon-stroke-width: var(--abstract-icon-stroke-width);
+}
+
+/* ========================================
+   info
+   ======================================== */
+.callout[data-callout="info"] {
+  background-color: var(--info-bg-color);
+  --callout-icon: var(--info-icon);
+  --callout-icon-offset-x: 0.02em;
+  --callout-icon-offset-y: -0.02em;
+}
+.callout[data-callout="info"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--info-title-color);
+}
+.callout[data-callout="info"] .callout-icon {
+  display: var(--info-icon-display);
+  --current-icon-color: var(--info-icon-color);
+  --current-icon-stroke-width: var(--info-icon-stroke-width);
+}
+
+/* ========================================
+   todo
+   ======================================== */
+.callout[data-callout="todo"] {
+  background-color: var(--todo-bg-color);
+}
+.callout[data-callout="todo"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--todo-title-color);
+}
+.callout[data-callout="todo"] .callout-icon {
+  display: var(--todo-icon-display);
+  --current-icon-color: var(--todo-icon-color);
+  --current-icon-stroke-width: var(--todo-icon-stroke-width);
+}
+
+/* ========================================
+   tip/hint/important
+   ======================================== */
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) {
+  background-color: var(--tip-bg-color);
+}
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--tip-title-color);
+}
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) .callout-icon {
+  display: var(--tip-icon-display);
+  --current-icon-color: var(--tip-icon-color);
+  --current-icon-stroke-width: var(--tip-icon-stroke-width);
+}
+
+/* ========================================
+   success/check/done
+   ======================================== */
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  background-color: var(--success-bg-color);
+}
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--success-title-color);
+}
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) .callout-icon {
+  display: var(--success-icon-display);
+  --current-icon-color: var(--success-icon-color);
+  --current-icon-stroke-width: var(--success-icon-stroke-width);
+}
+
+/* ========================================
+   question/help/faq
+   ======================================== */
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) {
+  background-color: var(--question-bg-color);
+}
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--question-title-color);
+}
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) .callout-icon {
+  display: var(--question-icon-display);
+  --current-icon-color: var(--question-icon-color);
+  --current-icon-stroke-width: var(--question-icon-stroke-width);
+}
+
+/* ========================================
+   warning/caution/attention
+   ======================================== */
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  background-color: var(--warning-bg-color);
+  --callout-icon: var(--warning-icon);
+}
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--warning-title-color);
+}
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) .callout-icon {
+  display: var(--warning-icon-display);
+  --current-icon-color: var(--warning-icon-color);
+  --current-icon-stroke-width: var(--warning-icon-stroke-width);
+}
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) .callout-icon svg {
+  fill: none !important;
+  stroke: currentColor;
+  transform:
+    translateX(var(--warning-icon-offset-x, var(--callout-icon-offset-x, 0px)))
+}
+
+/* ========================================
+   failure/fail/missing
+   ======================================== */
+.callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) {
+  background-color: var(--failure-bg-color);
+}
+.callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--failure-title-color);
+}
+.callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) .callout-icon {
+  display: var(--failure-icon-display);
+  --current-icon-color: var(--failure-icon-color);
+  --current-icon-stroke-width: var(--failure-icon-stroke-width);
+}
+
+/* ========================================
+   danger/error
+   ======================================== */
+.callout:is([data-callout="danger"], [data-callout="error"]) {
+  background-color: var(--danger-bg-color);
+}
+.callout:is([data-callout="danger"], [data-callout="error"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--danger-title-color);
+}
+.callout:is([data-callout="danger"], [data-callout="error"]) .callout-icon {
+  display: var(--danger-icon-display);
+  --current-icon-color: var(--danger-icon-color);
+  --current-icon-stroke-width: var(--danger-icon-stroke-width);
+}
+
+/* ========================================
+   bug
+   ======================================== */
+.callout[data-callout="bug"] {
+  background-color: var(--bug-bg-color);
+}
+.callout[data-callout="bug"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--bug-title-color);
+}
+.callout[data-callout="bug"] .callout-icon {
+  display: var(--bug-icon-display);
+  --current-icon-color: var(--bug-icon-color);
+  --current-icon-stroke-width: var(--bug-icon-stroke-width);
+}
+
+/* ========================================
+   example
+   ======================================== */
+.callout[data-callout="example"] {
+  background-color: var(--example-bg-color);
+  --callout-icon: var(--example-icon)
+}
+.callout[data-callout="example"] .callout-icon :is(.svg-icon, svg) {
+  fill: none !important;
+  stroke: currentColor;
+  width: 19px;
+  height: 19px;
+  /* 合并横向与纵向位移，避免横向 transform 覆盖纵向偏移 */
+  transform:
+    translateX(var(--example-icon-offset-x, var(--callout-icon-offset-x, 0px)))
+    translateY(calc(-1 * var(--example-icon-offset-y, var(--callout-icon-offset-y, 0em))));
+}
+.callout[data-callout="example"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--example-title-color);
+}
+.callout[data-callout="example"] .callout-title-inner {
+  transform: translateX(var(--example-title-offset-x, 0px));
+}
+.callout[data-callout="example"] .callout-fold {
+  transform: translateX(var(--example-fold-offset-x, 0px));
+}
+.callout[data-callout="example"] .callout-icon {
+  display: var(--example-icon-display);
+  --current-icon-color: var(--example-icon-color);
+  --current-icon-stroke-width: var(--example-icon-stroke-width);
+}
+
+/* ========================================
+   quote/cite
+   ======================================== */
+.callout:is([data-callout="quote"], [data-callout="cite"]) {
+  background-color: var(--quote-bg-color);
+}
+.callout:is([data-callout="quote"], [data-callout="cite"]) :is(.callout-title-inner, .callout-fold) {
+  color: var(--quote-title-color);
+}
+.callout:is([data-callout="quote"], [data-callout="cite"]) .callout-icon {
+  display: var(--quote-icon-display);
+  --current-icon-color: var(--quote-icon-color);
+  --current-icon-stroke-width: var(--quote-icon-stroke-width);
+}
+
+/* ======================================================================
+   定制
+   ====================================================================== */
+/* ========================================
+   chat
+   ======================================== */
+.callout[data-callout="chat"] {
+  background-color: var(--chat-bg-color);
+  --callout-icon: var(--chat-icon);
+  --callout-icon-offset-y: 0.02em;
+}
+.callout[data-callout="chat"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--chat-title-color);
+}
+.callout[data-callout="chat"] .callout-icon {
+  display: var(--chat-icon-display);
+  --current-icon-color: var(--chat-icon-color);
+  --current-icon-stroke-width: var(--chat-icon-stroke-width);
+}
+
+/* ========================================
+   thinking
+   ======================================== */
+.callout[data-callout="thinking"] {
+  background-color: var(--thinking-bg-color);
+  --callout-icon: var(--thinking-icon);
+}
+.callout[data-callout="thinking"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--thinking-title-color);
+}
+.callout[data-callout="thinking"] .callout-icon {
+  display: var(--thinking-icon-display);
+  --current-icon-color: var(--thinking-icon-color);
+  --current-icon-stroke-width: var(--thinking-icon-stroke-width);
+}
+
+/* ========================================
+   sentence
+   ======================================== */
+.callout[data-callout="sentence"] {
+  background-color: var(--sentence-bg-color);
+  --callout-icon: var(--sentence-icon)
+}
+.callout[data-callout="sentence"] .callout-icon :is(.svg-icon, svg) {
+  fill: none !important;
+  stroke: currentColor;
+  width: 19px;
+  height: 19px;
+  /* 合并横向与纵向位移，避免横向 transform 覆盖纵向偏移 */
+  transform:
+    translateX(var(--sentence-icon-offset-x, var(--callout-icon-offset-x, 0px)))
+    translateY(calc(-1 * var(--sentence-icon-offset-y, var(--callout-icon-offset-y, 0em))));
+}
+.callout[data-callout="sentence"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--sentence-title-color);
+}
+.callout[data-callout="sentence"] .callout-title-inner {
+  transform: translateX(var(--sentence-title-offset-x, 0px));
+}
+.callout[data-callout="sentence"] .callout-fold {
+  transform: translateX(var(--sentence-fold-offset-x, 0px));
+}
+.callout[data-callout="sentence"] .callout-icon {
+  display: var(--sentence-icon-display);
+  --current-icon-color: var(--sentence-icon-color);
+  --current-icon-stroke-width: var(--sentence-icon-stroke-width);
+}
+
+/* ========================================
+   translation
+   ======================================== */
+.callout[data-callout="translation"] {
+  background-color: var(--translation-bg-color);
+  --callout-icon: var(--translation-icon)
+}
+.callout[data-callout="translation"] .callout-icon :is(.svg-icon, svg) {
+  fill: none !important;
+  stroke: currentColor;
+  width: 18px;
+  height: 18px;
+  /* 合并横向与纵向位移，避免横向 transform 覆盖纵向偏移 */
+  transform:
+    translateX(var(--translation-icon-offset-x, var(--callout-icon-offset-x, 0px)))
+    translateY(calc(-1 * var(--translation-icon-offset-y, var(--callout-icon-offset-y, 0em))));
+}
+.callout[data-callout="translation"] :is(.callout-title-inner, .callout-fold) {
+  color: var(--translation-title-color);
+}
+.callout[data-callout="translation"] .callout-title-inner {
+  transform: translateX(var(--translation-title-offset-x, 0px));
+}
+.callout[data-callout="translation"] .callout-fold {
+  transform: translateX(var(--translation-fold-offset-x, 0px));
+}
+.callout[data-callout="translation"] .callout-icon {
+  display: var(--translation-icon-display);
+  --current-icon-color: var(--translation-icon-color);
+  --current-icon-stroke-width: var(--translation-icon-stroke-width);
+}
