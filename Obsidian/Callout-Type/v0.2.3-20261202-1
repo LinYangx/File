@@ -1,0 +1,370 @@
+/* ================================================================================
+   变量区(仅保留通用值)
+   各 callout 类型的专属值已移入下方规则区,需要时在对应类型的规则里直接修改。
+   ================================================================================ */
+body {
+  /* 图标粗细 */
+  --callout-icon-stroke-width-default: 2.5px;
+  /* 图标水平偏移 */
+  --callout-icon-offset-x: 0em;     /* 负值左偏,正值右偏 */
+  /* 图标垂直偏移 */
+  --callout-icon-offset-y: 0.05em;  /* 正值向上,负值向下 */
+  /* 标题文字水平偏移 */
+  --callout-title-offset-x: 0px;    /* 负值左偏,正值右偏 */
+  /* 折叠箭头水平偏移 */
+  --callout-fold-offset-x: 0px;     /* 负值左偏,正值右偏 */
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* 通用规则: 读取变量区的通用偏移值。
+   类型规则可在对应元素上用同名变量做局部覆盖;未定义的类型(如自定义 callout)保持 Obsidian 默认外观。 */
+
+/* 图标偏移: 水平负值向左、正值向右; 垂直变量正值向上,而 translateY 正值向下,故取负 */
+.callout .callout-icon :is(.svg-icon, svg) {
+  transform:
+    translateX(var(--callout-icon-offset-x, 0px))
+    translateY(calc(-1 * var(--callout-icon-offset-y, 0em)));
+}
+
+/* 标题文字水平偏移: 负值向左,正值向右 */
+.callout .callout-title-inner {
+  transform: translateX(var(--callout-title-offset-x, 0px));
+}
+
+/* 折叠箭头水平偏移: 负值向左,正值向右 */
+.callout .callout-fold {
+  transform: translateX(var(--callout-fold-offset-x, 0px));
+}
+
+/* ========================================
+   note
+   ======================================== */
+.callout[data-callout="note"] {
+  background-color: hsla(220, 100%, 60%, 0.15);
+}
+.callout[data-callout="note"] :is(.callout-title-inner, .callout-fold) {
+  color: hsl(220, 100%, 60%);
+}
+.callout[data-callout="note"] .callout-icon {
+  display: flex;
+}
+.callout[data-callout="note"] .callout-icon :is(.svg-icon, svg) {
+  color: hsl(220, 100%, 60%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   abstract/summary/tldr
+   ======================================== */
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
+  background-color: hsla(200, 100%, 50%, 0.15);
+  --callout-icon: lucide-receipt-text;
+}
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(200, 100%, 50%);
+}
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) .callout-icon {
+  display: flex;
+}
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(200, 100%, 50%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   info
+   ======================================== */
+.callout[data-callout="info"] {
+  background-color: #000;
+  --callout-icon: lucide-message-square-text;
+  --callout-icon-offset-x: 0.02em;
+  --callout-icon-offset-y: -0.02em;
+}
+.callout[data-callout="info"] :is(.callout-title-inner, .callout-fold) {
+  color: #666;
+}
+.callout[data-callout="info"] .callout-icon {
+  display: flex;
+}
+.callout[data-callout="info"] .callout-icon :is(.svg-icon, svg) {
+  color: #666;
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   todo
+   ======================================== */
+.callout[data-callout="todo"] {
+  background-color: hsla(190, 100%, 40%, 0.15);
+}
+.callout[data-callout="todo"] :is(.callout-title-inner, .callout-fold) {
+  color: hsl(190, 100%, 40%);
+}
+.callout[data-callout="todo"] .callout-icon {
+  display: flex;
+}
+.callout[data-callout="todo"] .callout-icon :is(.svg-icon, svg) {
+  color: hsl(190, 100%, 40%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   tip/hint/important
+   ======================================== */
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) {
+  background-color: hsla(170, 100%, 40%, 0.15);
+}
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(170, 100%, 40%);
+}
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) .callout-icon {
+  display: flex;
+}
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(170, 100%, 40%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   success/check/done
+   ======================================== */
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  background-color: hsla(140, 90%, 40%, 0.15);
+}
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(140, 90%, 40%);
+}
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) .callout-icon {
+  display: flex;
+}
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(140, 90%, 40%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   question/help/faq
+   ======================================== */
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) {
+  background-color: hsla(30, 100%, 45%, 0.15);
+}
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(30, 100%, 45%);
+}
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) .callout-icon {
+  display: flex;
+}
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(30, 100%, 45%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   warning/caution/attention
+   ======================================== */
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  background-color: hsla(30, 100%, 45%, 0.15);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-exclamation-point preview-icon"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
+}
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(30, 100%, 45%);
+}
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) .callout-icon {
+  display: flex;
+  --callout-icon-offset-x: 0.02em;
+  --callout-icon-offset-y: 0em; /* 原规则仅有水平偏移,垂直不偏移 */
+}
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(30, 100%, 45%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+  fill: none !important;
+  stroke: currentColor;
+}
+
+/* ========================================
+   failure/fail/missing
+   ======================================== */
+.callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) {
+  background-color: hsla(350, 80%, 55%, 0.15);
+}
+.callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(350, 80%, 55%);
+}
+.callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) .callout-icon {
+  display: flex;
+}
+.callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(350, 80%, 55%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   danger/error
+   ======================================== */
+.callout:is([data-callout="danger"], [data-callout="error"]) {
+  background-color: hsla(350, 80%, 55%, 0.15);
+}
+.callout:is([data-callout="danger"], [data-callout="error"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(350, 80%, 55%);
+}
+.callout:is([data-callout="danger"], [data-callout="error"]) .callout-icon {
+  display: flex;
+}
+.callout:is([data-callout="danger"], [data-callout="error"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(350, 80%, 55%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   bug
+   ======================================== */
+.callout[data-callout="bug"] {
+  background-color: hsla(350, 80%, 55%, 0.15);
+}
+.callout[data-callout="bug"] :is(.callout-title-inner, .callout-fold) {
+  color: hsl(350, 80%, 55%);
+}
+.callout[data-callout="bug"] .callout-icon {
+  display: flex;
+}
+.callout[data-callout="bug"] .callout-icon :is(.svg-icon, svg) {
+  color: hsl(350, 80%, 55%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   example
+   ======================================== */
+.callout[data-callout="example"] {
+  background-color: hsla(255, 80%, 60%, 0.15);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 8H9.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5H15"/><path d="M9 12h4"/></svg>';
+}
+.callout[data-callout="example"] :is(.callout-title-inner, .callout-fold) {
+  color: hsl(255, 80%, 60%);
+  --callout-title-offset-x: -0.2em;
+  --callout-fold-offset-x: -4px;
+}
+.callout[data-callout="example"] .callout-icon {
+  display: flex;
+  --callout-icon-offset-x: -0.05em;
+  --callout-icon-offset-y: 0em;
+}
+.callout[data-callout="example"] .callout-icon :is(.svg-icon, svg) {
+  color: hsl(255, 80%, 60%);
+  stroke-width: 2.1;
+  fill: none !important;
+  stroke: currentColor;
+  width: 19px;
+  height: 19px;
+}
+
+/* ========================================
+   quote/cite
+   ======================================== */
+.callout:is([data-callout="quote"], [data-callout="cite"]) {
+  background-color: hsla(0, 0%, 60%, 0.15);
+}
+.callout:is([data-callout="quote"], [data-callout="cite"]) :is(.callout-title-inner, .callout-fold) {
+  color: hsl(0, 0%, 50%);
+}
+.callout:is([data-callout="quote"], [data-callout="cite"]) .callout-icon {
+  display: flex;
+}
+.callout:is([data-callout="quote"], [data-callout="cite"]) .callout-icon :is(.svg-icon, svg) {
+  color: hsl(0, 0%, 50%);
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ======================================================================
+   定制
+   ====================================================================== */
+/* ========================================
+   chat
+   ======================================== */
+.callout[data-callout="chat"] {
+  background-color: #000;
+  --callout-icon: lucide-scan-eye;
+  --callout-icon-offset-y: 0.02em;
+}
+.callout[data-callout="chat"] :is(.callout-title-inner, .callout-fold) {
+  color: #666;
+}
+.callout[data-callout="chat"] .callout-icon {
+  display: none; /* 隐藏图标; 改为 flex 可恢复显示 */
+}
+.callout[data-callout="chat"] .callout-icon :is(.svg-icon, svg) {
+  color: #666;
+  stroke-width: 3;
+}
+
+/* ========================================
+   thinking
+   ======================================== */
+.callout[data-callout="thinking"] {
+  background-color: #000;
+  --callout-icon: lucide-brain;
+}
+.callout[data-callout="thinking"] :is(.callout-title-inner, .callout-fold) {
+  color: #666;
+}
+.callout[data-callout="thinking"] .callout-icon {
+  display: flex;
+}
+.callout[data-callout="thinking"] .callout-icon :is(.svg-icon, svg) {
+  color: #666;
+  stroke-width: var(--callout-icon-stroke-width-default);
+}
+
+/* ========================================
+   sentence
+   ======================================== */
+.callout[data-callout="sentence"] {
+  background-color: hsla(255, 80%, 60%, 0.15);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-letter-s preview-icon"><path d="M14.5 8H11a2 2 0 100 4h2a2 2 0 110 4H9"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
+}
+.callout[data-callout="sentence"] :is(.callout-title-inner, .callout-fold) {
+  color: hsl(255, 80%, 60%);
+  --callout-title-offset-x: -0.22em;
+  --callout-fold-offset-x: -5px;
+}
+.callout[data-callout="sentence"] .callout-icon {
+  display: flex;
+  --callout-icon-offset-x: -0.05em;
+  --callout-icon-offset-y: 0em;
+}
+.callout[data-callout="sentence"] .callout-icon :is(.svg-icon, svg) {
+  color: hsl(255, 80%, 60%);
+  stroke-width: 2;
+  fill: none !important;
+  stroke: currentColor;
+  width: 19px;
+  height: 19px;
+}
+
+/* ========================================
+   translation
+   ======================================== */
+.callout[data-callout="translation"] {
+  background-color: transparent;
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-letter-t preview-icon"><path d="M12 16V8"/><path d="M9 8h6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
+}
+.callout[data-callout="translation"] :is(.callout-title-inner, .callout-fold) {
+  color: hsla(50, 100%, 50%, 0.77);
+  --callout-title-offset-x: -0.12em;
+  --callout-fold-offset-x: -4px;
+}
+.callout[data-callout="translation"] .callout-icon {
+  display: flex;
+  --callout-icon-offset-x: 0em;
+  --callout-icon-offset-y: 0em;
+}
+.callout[data-callout="translation"] .callout-icon :is(.svg-icon, svg) {
+  color: hsla(50, 100%, 50%, 0.77);
+  stroke-width: 2.4;
+  fill: none !important;
+  stroke: currentColor;
+  width: 18px;
+  height: 18px;
+}
