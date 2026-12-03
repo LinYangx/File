@@ -1,0 +1,60 @@
+/* =========================================================
+   可调变量区
+   只需修改这里的变量值，无需调整下方规则。
+   ========================================================= */
+:root {
+  /* 表格边框（仅深色主题生效） */
+  --custom-table-border-color: #444;
+  --custom-table-border-width: 1px;
+  --custom-table-border-style: solid;
+
+  /* 单元格内边距：上下、左右 */
+  --custom-table-cell-padding-block: 0;
+  --custom-table-cell-padding-inline: 5px;
+
+  /* 表格与周围内容的间距 */
+  --custom-table-top-gap: 0.5em;
+  --custom-table-widget-bottom-padding: 4px;
+
+  /* “在下方新增行”按钮：none 隐藏，inline-flex 显示 */
+  --custom-table-row-button-display: none;
+}
+
+/* ==================== 表格边框与单元格 ==================== */
+.theme-dark .markdown-rendered table,
+.theme-dark .markdown-rendered th,
+.theme-dark .markdown-rendered td {
+  border: var(--custom-table-border-width)
+    var(--custom-table-border-style)
+    var(--custom-table-border-color) !important;
+}
+
+.theme-dark .markdown-rendered th,
+.theme-dark .markdown-rendered td {
+  padding: var(--custom-table-cell-padding-block)
+    var(--custom-table-cell-padding-inline) !important;
+}
+
+/* ==================== “在下方新增行”按钮 ==================== */
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn {
+  display: var(--custom-table-row-button-display) !important;
+}
+
+/* 移除表格底部为按钮预留的多余空白 */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-table-widget {
+  padding-bottom: var(--custom-table-widget-bottom-padding) !important;
+}
+
+/* ==================== 实时预览中的表格间距 ==================== */
+/* 移除表格组件默认的顶部留白 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-table-widget {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* 设置上方文字与表格之间的实际间距 */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-table-widget
+  .table-wrapper {
+  margin-top: var(--custom-table-top-gap);
+}
