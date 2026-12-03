@@ -1,0 +1,43 @@
+/* ==================== 表格线 ==================== */
+.theme-dark {
+  --table-border-color: #444;
+}
+
+.theme-dark .markdown-rendered table {
+  border: 1px solid var(--table-border-color) !important;
+}
+
+.theme-dark .markdown-rendered th,
+.theme-dark .markdown-rendered td {
+  border: 1px solid var(--table-border-color) !important;
+  padding: 0px 5px !important;
+}
+/* ==================== 隐藏"在下方新增行"按钮 ==================== */
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn {
+    display: none !important;
+}
+
+/* 同时移除表格底部为按钮预留的空白 */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-table-widget {
+    padding-bottom: 4px !important;
+}
+
+/* ==================== 减少上方文字与下方表格的间距 ==================== */
+body {
+  /* 表格上方间距：设为0最紧凑 */
+  --table-top-gap: 0.5em;
+}
+
+/* 去除实时预览中表格组件默认的顶部留白 */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-table-widget {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* 设置文字与表格之间的实际间距 */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-table-widget
+  .table-wrapper {
+  margin-top: var(--table-top-gap);
+}
