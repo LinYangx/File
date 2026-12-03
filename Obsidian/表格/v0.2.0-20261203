@@ -1,0 +1,74 @@
+/* ======================================================================
+   变量区
+   ====================================================================== */
+:root {
+  /* 表格边框 */
+  --custom-table-border-color: hsla(0, 0%, 20%);     /* 颜色 */
+  --custom-table-border-width: 0.1em;      /* 粗细 */
+  --custom-table-border-style: solid;    /* 线型 */
+
+  /* 单元格内边距 */
+  --custom-table-cell-padding-block: 2px;     /* 上下内边距 */
+  --custom-table-cell-padding-inline: 4px;    /* 左右内边距 */
+
+  /* 表格上下空间 */
+  --custom-table-top-gap: 4px;              /* 上方间距 */
+  --custom-table-widget-bottom-padding: 4px;  /* 下方间距 */
+
+  /* "在下方新增行"按钮 */
+  --custom-table-row-button-display: none;    /* none则隐藏，inline-flex则显示 */
+}
+
+
+/* ======================================================================
+   规则区
+   ====================================================================== */
+
+/* -------------------- 表格边框 -------------------- */
+.theme-dark .markdown-rendered table,
+.theme-dark .markdown-rendered th,
+.theme-dark .markdown-rendered td {
+  border: var(--custom-table-border-width)
+    var(--custom-table-border-style)
+    var(--custom-table-border-color) !important;
+}
+
+/* -------------------- 单元格内边距（覆盖所有列） -------------------- */
+/* 同时覆盖阅读视图与实时预览中的 th / td。
+   :nth-child(n) 匹配每一列，仅用于提高优先级，
+   避免被主题或 Obsidian 中针对特定列（如 :first-child）的规则压过。 */
+.theme-dark .markdown-rendered table :is(th, td):nth-child(n),
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table :is(th, td):nth-child(n) {
+  padding: var(--custom-table-cell-padding-block)
+    var(--custom-table-cell-padding-inline) !important;
+}
+
+/* 实时预览：每个单元格内部还有一层 .table-cell-wrapper，自带内边距。
+   归零后，间距只由上面的变量决定，避免叠加、也避免各列表现不一致。 */
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: 0 !important;
+}
+
+/* -------------------- “在下方新增行”按钮 -------------------- */
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn {
+  display: var(--custom-table-row-button-display) !important;
+}
+
+/* 移除表格底部为按钮预留的多余空白 */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-table-widget {
+  padding-bottom: var(--custom-table-widget-bottom-padding) !important;
+}
+
+/* -------------------- 实时预览中的表格间距 -------------------- */
+/* 移除表格组件默认的顶部留白 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-table-widget {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* 设置上方文字与表格之间的实际间距 */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-table-widget
+  .table-wrapper {
+  margin-top: var(--custom-table-top-gap);
+}
