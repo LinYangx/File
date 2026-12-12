@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Inline Annotations 悬停弹窗与命中区域
+
+   默认效果：
+   - Remove 在左，宽度按文字自适应；Edit 在右并占满剩余空间。
+   - 弹窗、文字框与按钮均为方角。
+   - 注释文本采用类似行内代码的边框外观，替代默认的底部点线。
+   - 扩大 Live Preview 与 Reading View 中注释文字的点击／悬停命中区域。
+
+   弹窗结构（来自插件源码）：
+   .annotation-popup
+     ├─ textarea.annotation-popup-textarea
+     └─ .annotation-popup-buttons
+          ├─ button.annotation-popup-btn                              ← Edit
+          └─ button.annotation-popup-btn.annotation-popup-btn-danger  ← Remove
+
+   ========================================================================== */
+
+
+/* ================================================================================
+   变量区
+   ================================================================================ */
+:root {
+  /* 弹窗与按钮行 */
+  --ia-row-gap: 5px;           /* 按钮行与上方文字的间距 */
+  --ia-btn-gap: 8px;           /* 两个按钮之间的间距 */
+  --ia-popup-radius: 0px;      /* 圆角半径*/
+  --ia-btn-radius: 0px;        /* 两个按钮的圆角 */
+
+  /* Edit 按钮 */
+  --ia-edit-height: 20px;      /* 高度 */
+  --ia-edit-width: auto;       /* 宽度；auto 时由 --ia-edit-grow 决定 */
+  --ia-edit-grow: 1;           /* 1 = 占满剩余空间；0 = 使用上方固定宽度 */
+
+  /* Remove 按钮 */
+  --ia-remove-height: 20px;    /* 高度 */
+  --ia-remove-width: auto;     /* auto = 按文字自适应；也可设为 56px、64px 等 */
+  --ia-remove-padding-x: 10px; /* 左右内边距；宽度为 auto 时控制按钮宽窄 */
+
+  /* 注释语法标记 */
+  --ia-marker-color: hsl(0, 0%, 70%);
+  --ia-marker-background: rgba(255, 255, 255, 0);
+
+  /* 注释语法标记：边框 */
+  --ia-marker-border-color: hsl(260, 80%, 60%);
+  --ia-marker-border-mix-color: #000;
+  --ia-marker-border-brightness: 100%; /* 主色占比；100% = 不混入混合色 */
+  --ia-marker-border-width: 0.1em;
+  --ia-marker-border-style: solid;
+  --ia-marker-border-radius: 0;
+
+  /* 注释语法标记：内边距与字体 */
+  --ia-marker-padding-block: 0;
+  --ia-marker-padding-inline: 0.1em;
+  --ia-marker-font-weight: 500;
+  --ia-marker-font-size: 0.9em;
+  --ia-marker-hover-opacity: 1;
+
+  /* 扩展命中区域 */
+  --ia-hit-pad: 0.45em;        /* 向上、向下扩展的距离 */
+  --ia-hit-pad-x: 0.4em;       /* 向左、向右扩展的距离 */
+  --ia-hit-radius: 2px;        /* 命中区域圆角 */
+  --ia-hit-background: transparent; /* 调试时可改为 rgb(255 0 0 / 12%) */
+}
+
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* 弹窗外框：清除原有 flex 间距，统一由 --ia-row-gap 控制。 */
+body .annotation-popup {
+  gap: 0;
+  border-radius: var(--ia-popup-radius);
+}
+
+/* 文字框：与弹窗保持相同圆角，并去掉底部多余空隙。 */
+.annotation-popup .annotation-popup-textarea {
+  display: block;
+  margin-bottom: 0;
+  border-radius: var(--ia-popup-radius);
+}
+
+/* 按钮行：控制与上方文字的间距及按钮排列。 */
+.annotation-popup .annotation-popup-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ia-btn-gap);
+  margin-top: var(--ia-row-gap);
+  padding-top: 0;
+}
+
+/* 两个按钮的公共设置。 */
+.annotation-popup .annotation-popup-buttons .annotation-popup-btn {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding-block: 0;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--ia-btn-radius);
+}
+
+/* Edit：置于右侧，默认占满剩余空间。 */
+.annotation-popup .annotation-popup-buttons .annotation-popup-btn:not(.annotation-popup-btn-danger) {
+  order: 2;
+  flex: var(--ia-edit-grow) 1 auto;
+  width: var(--ia-edit-width);
+  height: var(--ia-edit-height);
+}
+
+/* Remove：置于左侧，不拉伸、不收缩。 */
+.annotation-popup .annotation-popup-buttons .annotation-popup-btn-danger {
+  order: 1;
+  flex: 0 0 auto;
+  width: var(--ia-remove-width);
+  height: var(--ia-remove-height);
+  padding-inline: var(--ia-remove-padding-x);
+}
+
+/* 注释语法标记：同时覆盖阅读视图与实时预览，替换默认底部点线。 */
+.markdown-rendered .inline-annotation,
+.markdown-source-view.mod-cm6 .inline-annotation {
+  position: relative;
+  z-index: 1;
+  padding: var(--ia-marker-padding-block) var(--ia-marker-padding-inline);
+  color: var(--ia-marker-color);
+  background-color: var(--ia-marker-background);
+  border: var(--ia-marker-border-width) var(--ia-marker-border-style)
+    color-mix(
+      in srgb,
+      var(--ia-marker-border-color) var(--ia-marker-border-brightness),
+      var(--ia-marker-border-mix-color)
+    );
+  border-radius: var(--ia-marker-border-radius);
+  font-weight: var(--ia-marker-font-weight);
+  font-size: var(--ia-marker-font-size);
+  cursor: pointer !important;
+}
+
+/* 悬停反馈：沿用插件默认的不透明度行为。 */
+.markdown-rendered .inline-annotation:hover,
+.markdown-source-view.mod-cm6 .inline-annotation:hover {
+  opacity: var(--ia-marker-hover-opacity);
+}
+
+/* 伪元素：在不改变文字布局的前提下扩大点击／悬停命中区域。 */
+.inline-annotation::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--ia-hit-pad));
+  bottom: calc(-1 * var(--ia-hit-pad));
+  left: calc(-1 * var(--ia-hit-pad-x));
+  right: calc(-1 * var(--ia-hit-pad-x));
+  z-index: -1;
+  pointer-events: auto;
+  background-color: var(--ia-hit-background);
+  border-radius: var(--ia-hit-radius);
+}
