@@ -1,0 +1,10 @@
+/*
+ * 只隐藏 CodeMirror 的行号 gutter。
+ * 不隐藏整个 .cm-gutters，因此折叠等其他 gutter 不受影响。
+ * Obsidian 会在插件禁用或卸载时自动移除本文件注入的样式。
+ */
+body.auto-hide-line-numbers--active
+  .markdown-source-view.mod-cm6
+  .cm-gutter.cm-lineNumbers {
+  display: none !important;
+}

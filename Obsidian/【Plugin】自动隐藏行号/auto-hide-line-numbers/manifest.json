@@ -1,0 +1,9 @@
+{
+  "id": "auto-hide-line-numbers",
+  "name": "自动隐藏行号",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.0",
+  "description": "根据字体大小与界面缩放比例，仅通过 CSS 自动隐藏源码模式和实时预览中的行号。",
+  "author": "Kimi",
+  "isDesktopOnly": true
+}
