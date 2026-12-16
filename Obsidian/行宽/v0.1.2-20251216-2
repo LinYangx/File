@@ -1,0 +1,92 @@
+/* ==========================================================================
+   行宽调节
+   正文区左右留白，左侧留白随「行号栏显隐」自动切换。
+   依赖 :has()，需要 Chromium 105+（近两年的 Obsidian 均支持）。
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. 可调参数（只需改这里）
+   -------------------------------------------------------------------------- */
+body {
+  /* 正文左侧留白 */
+  --gap-left-ln-on: 31px;   /* 显示行号时 */
+  --gap-left-ln-off: 15px;  /* 隐藏行号时 */
+
+  /* 正文右侧留白 */
+  --gap-right: 0px;
+
+  /* 行号栏水平偏移：负值向左，正值向右 */
+  --line-number-gutter-offset-x: -3px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. 生效值（由上方参数推导，请勿直接修改）
+   -------------------------------------------------------------------------- */
+body {
+  --gap-left: var(--gap-left-ln-on);
+}
+
+/* 编辑器内不存在 .cm-lineNumbers，即行号已隐藏 */
+.markdown-source-view.mod-cm6:not(:has(.cm-lineNumbers)) {
+  --gap-left: var(--gap-left-ln-off);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. 正文留白与行宽（编辑模式 + 阅读模式）
+   以下 !important 用于覆盖 Obsidian 的默认样式。
+   -------------------------------------------------------------------------- */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-scroller,
+.markdown-preview-view:not(.is-readable-line-width) {
+  padding-left: var(--gap-left) !important;
+  padding-right: var(--gap-right) !important;
+}
+
+/* 解除内容容器的最大宽度与左右边距，让留白完全由上面的规则控制 */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-sizer,
+.markdown-preview-view:not(.is-readable-line-width) .markdown-preview-sizer {
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. 编辑模式下的表格
+   注意：单元格规则必须位于第 3 节之后，才能覆盖其留白。
+   -------------------------------------------------------------------------- */
+
+/* 单元格内的编辑器不继承正文留白 */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .table-cell-wrapper .cm-scroller {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 去掉表格右侧的拖拽留白与负外边距，避免撑大行宽 */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-embed-block.cm-table-widget.markdown-rendered {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 隐藏横向滚动条，保留横向滚动能力 */
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget,
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget .table-wrapper {
+  scrollbar-width: none !important;
+}
+
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget::-webkit-scrollbar:horizontal,
+.markdown-source-view.mod-cm6:not(.is-readable-line-width) .cm-table-widget .table-wrapper::-webkit-scrollbar:horizontal {
+  display: none !important;
+  height: 0 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. 行号栏位置
+   只移动行号栏，不影响折叠按钮等其他栏。
+   -------------------------------------------------------------------------- */
+.markdown-source-view.mod-cm6 .cm-gutters .cm-lineNumbers {
+  transform: translateX(var(--line-number-gutter-offset-x));
+}
