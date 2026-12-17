@@ -1,0 +1,40 @@
+/* =========================================================
+   任意弹窗面板的边框样式
+   变量格式：边框粗细 边框线型 边框颜色
+   可用线型：solid、dashed、dotted、double、groove、ridge 等
+   ========================================================= */
+
+body {
+  /* 任意弹窗面板的边框样式：按需修改这一项即可 */
+  --popup-panel-border: 2px solid var(--interactive-accent);
+
+  /* 当前标签页的边框样式：默认沿用上面的自定义变量值，
+     如需单独设置，把这一项改成独立的值即可，例如 1px dashed red */
+  --current-tab-border: var(--popup-panel-border);
+}
+
+/* 统一覆盖命令面板、快捷切换、设置窗口、菜单、悬浮预览、
+   自动补全、提示框、通知以及使用标准 Dialog 的插件弹窗 */
+body :is(
+  .modal,
+  .prompt,
+  .popover,
+  .menu,
+  .suggestion-container,
+  .tooltip,
+  .notice,
+  [role="dialog"],
+  [role="alertdialog"],
+  [popover]
+) {
+  border: var(--popup-panel-border) !important;
+}
+
+/* =========================================================
+   当前标签页的边框样式
+   作用对象：标签栏中处于激活状态的标签
+   ========================================================= */
+
+body .workspace-tab-header.is-active {
+  border: var(--current-tab-border) !important;
+}
