@@ -1,0 +1,141 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+:root {
+  /* 弹窗面板 */
+  --ia-popup-border: 1px solid var(--ia-text-color);   /* 边框 */
+  --ia-popup-background: hsla(0, 0%, 0%, 1);          /* 背景色 */
+  --ia-popup-padding: 2px 5px;                        /* 内边距 */
+  --ia-popup-radius: 0px;                             /* 圆角半径 */
+
+  /* 注释文本 */
+  --ia-text-border: 1px solid var(--ia-text-color); /* 边框 */
+  --ia-text-color: hsl(260, 80%, 60%);           /* 边框颜色 */
+  --ia-font-color: var(--ia-text-color);         /* 文字颜色 */
+  --ia-text-size: 0.9em;                           /* 文字大小 */
+  --ia-text-weight: 500;                         /* 文字字重 */
+  --ia-text-stroke: 0.1px;                       /* 文字描边粗细 */
+  --ia-text-padding: 0 0.15em;                    /* 内边距 */
+  --ia-text-radius: 0px;                         /* 圆角半径 */
+
+  /* 扩展命中区域 */
+  --ia-hit-pad: 0.45em;        /* 向上、向下扩展的距离 */
+  --ia-hit-pad-x: 0.4em;       /* 向左、向右扩展的距离 */
+  --ia-hit-radius: 2px;        /* 命中区域圆角 */
+  --ia-hit-background: transparent;
+}
+
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+/* ------------------------------------------------------------
+   弹窗面板
+   应用内边距、背景、边框与圆角,并显示可点击指针
+   ------------------------------------------------------------ */
+body .annotation-popup {
+  gap: 0;
+  padding: var(--ia-popup-padding);
+  background-color: var(--ia-popup-background);
+  border: var(--ia-popup-border);
+  border-radius: var(--ia-popup-radius);
+  cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------
+   文字框
+   与弹窗保持相同圆角,并去掉底部多余空隙
+   ------------------------------------------------------------ */
+.annotation-popup .annotation-popup-textarea {
+  display: block;
+  margin-bottom: 0;
+  border-radius: var(--ia-popup-radius);
+}
+
+
+/* ------------------------------------------------------------
+   按钮行
+   绝对定位并覆盖整个面板,不参与布局,也不影响文字显示
+   ------------------------------------------------------------ */
+body .annotation-popup .annotation-popup-buttons {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+/* ----------------------------------------
+   Edit：透明但保持可点击,使点击面板任意位置都触发原有的编辑行为
+   ---------------------------------------- */
+body .annotation-popup .annotation-popup-buttons .annotation-popup-btn:not(.annotation-popup-btn-danger) {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ia-popup-radius);
+  box-shadow: none;
+  opacity: 0;
+  cursor: pointer;
+}
+/* ----------------------------------------
+   Remove：彻底隐藏且不保留点击区域
+   ---------------------------------------- */
+body .annotation-popup .annotation-popup-buttons .annotation-popup-btn-danger {
+  display: none !important;
+}
+
+
+/* ------------------------------------------------------------
+   注释文本
+   外观类似行内代码(边框 + 内边距),文字颜色与边框颜色相互独立
+   ------------------------------------------------------------ */
+.markdown-rendered .inline-annotation,
+.markdown-source-view.mod-cm6 .inline-annotation {
+  position: relative;
+  z-index: 1;
+  color: var(--ia-font-color);
+  font-size: var(--ia-text-size);
+  font-weight: var(--ia-text-weight) !important;
+  -webkit-text-stroke: var(--ia-text-stroke) currentColor;
+  border: var(--ia-text-border);
+  border-radius: var(--ia-text-radius);
+  padding: var(--ia-text-padding);
+  cursor: pointer !important;
+}
+
+
+/* ------------------------------------------------------------
+   悬停与按下
+   保持常态颜色,并取消默认的透明度变化
+   ------------------------------------------------------------ */
+.markdown-rendered .inline-annotation:is(:hover, :active),
+.markdown-source-view.mod-cm6 .inline-annotation:is(:hover, :active) {
+  color: var(--ia-font-color);
+  opacity: 1;
+}
+
+
+/* ------------------------------------------------------------
+   伪元素
+   在不改变文字布局的前提下扩大点击／悬停命中区域
+   ------------------------------------------------------------ */
+.inline-annotation::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--ia-hit-pad));
+  bottom: calc(-1 * var(--ia-hit-pad));
+  left: calc(-1 * var(--ia-hit-pad-x));
+  right: calc(-1 * var(--ia-hit-pad-x));
+  z-index: -1;
+  pointer-events: auto;
+  background-color: var(--ia-hit-background);
+  border-radius: var(--ia-hit-radius);
+}
