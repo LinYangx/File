@@ -1,0 +1,46 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+:root {
+  /* 文字与背景 */
+  --ic-color: hsl(0, 0%, 70%);
+  --ic-bg: rgba(255, 255, 255, 0);
+
+  /* 边框 */
+  --ic-border: hsl(0, 60%, 60%);
+  --ic-border-mix-color: #000;
+  --ic-border-brightness: 100%;
+  --ic-border-width: 1px;
+  --ic-border-style: solid;
+  --ic-border-radius: 0;
+
+  /* 内边距 */
+  --ic-padding-block: 0;
+  --ic-padding-inline: 0.2em;
+
+  /* 字体 */
+  --ic-font-weight: 500;
+  --ic-font-size: 1em;
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  color: var(--ic-color);
+  background-color: var(--ic-bg);
+
+  border: var(--ic-border-width) var(--ic-border-style)
+    color-mix(
+      in srgb,
+      var(--ic-border) var(--ic-border-brightness),
+      var(--ic-border-mix-color)
+    );
+  border-radius: var(--ic-border-radius);
+
+  padding: var(--ic-padding-block) var(--ic-padding-inline);
+
+  font-weight: var(--ic-font-weight);
+  font-size: var(--ic-font-size);
+}
