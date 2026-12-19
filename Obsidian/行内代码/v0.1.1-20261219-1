@@ -1,0 +1,57 @@
+/* ================================================================================
+   变量区
+   ================================================================================ */
+:root {
+  /* 文字与背景 */
+  --ic-color: hsla(0, 0%, 70%, 0.99);
+  --ic-bg: hsla(0, 0%, 0%, 0.99);
+
+  /* 边框 */
+  --ic-border: hsla(0, 60%, 60%, 0.99);
+  --ic-border-mix-color: #000;
+  --ic-border-brightness: 100%;
+  --ic-border-width: 1px;
+  --ic-border-style: solid;
+  --ic-border-radius: 0px;
+
+  /* 内边距 */
+  --ic-padding-top: 0em;
+  --ic-padding-bottom: 0;
+  --ic-padding-inline: 0.1em;
+
+  /* 外间距 */
+  --ic-margin: 0 0.1em;
+
+  /* 字体 */
+  --ic-font-weight: 500;
+  --ic-font-size: 0.9em;
+  --ic-line-height: 1;
+  --ic-font-stroke: 0px;
+}
+
+/* ================================================================================
+   规则区
+   ================================================================================ */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  display: inline-block;
+  color: var(--ic-color);
+  background-color: var(--ic-bg);
+
+  border: var(--ic-border-width) var(--ic-border-style)
+    color-mix(
+      in srgb,
+      var(--ic-border) var(--ic-border-brightness),
+      var(--ic-border-mix-color)
+    );
+  border-radius: var(--ic-border-radius);
+
+  padding: var(--ic-padding-top) var(--ic-padding-inline)
+    var(--ic-padding-bottom);
+  margin: var(--ic-margin);
+
+  font-weight: var(--ic-font-weight);
+  font-size: var(--ic-font-size);
+  line-height: var(--ic-line-height);
+  -webkit-text-stroke: var(--ic-font-stroke) currentColor;
+}
