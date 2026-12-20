@@ -1,0 +1,9 @@
+/* 阅读模式 */
+.markdown-rendered :not(pre) > code {
+  background-color: var(--background-color);
+}
+
+/* 编辑模式 */
+.cm-s-obsidian .cm-inline-code:not(.cm-formatting) {
+  background-color: hsla(0, 0%, 20%, 0.99);
+}
