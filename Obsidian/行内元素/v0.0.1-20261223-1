@@ -1,0 +1,23 @@
+body {
+  --inline-bold-weight: 500;
+  --inline-code-bg: hsl(0 0% 20%);
+}
+
+
+/* ====================================================================================================
+   变量区结束,规则区开始
+   ==================================================================================================== */
+
+
+/* 粗体 */
+:is(.markdown-source-view, .markdown-reading-view, .markdown-preview-view)
+  :is(strong, .cm-strong) {
+  font-weight: var(--inline-bold-weight) !important;
+  -webkit-text-stroke: 0 currentColor;
+}
+
+/* 行内代码（阅读 / 实时预览 / 源码模式，含表格） */
+:is(.markdown-source-view, .markdown-reading-view, .markdown-preview-view)
+  :is(:not(pre) > code, .cm-inline-code:not(.cm-formatting)) {
+  background-color: var(--inline-code-bg) !important;
+}
