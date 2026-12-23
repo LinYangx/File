@@ -1,0 +1,316 @@
+/* ================================================================================
+   1 全局布局参数      2 类型默认值    3 类型配色
+   4 类型图标与微调    5 外观规则       6 布局规则
+
+   新增类型: 在3中配色(按需在4中设图标),并加入5的类型名单
+   ================================================================================ */
+
+/* ================================================================================
+   【1】画面布局
+   ================================================================================ */
+body {
+  --custom-callout-border-width: 0px;
+  --custom-callout-background-strength: 15%; /* 背景色浓度(由主色推导) */
+
+  /* 标题栏: 上下留白支持负值 */
+  --custom-callout-titlebar-padding-top: 1px;
+  --custom-callout-titlebar-padding-bottom: 1px;
+  --custom-callout-titlebar-line-height: var(--line-height-tight);
+  --custom-callout-titlebar-offset-x: -16px; /* 右加左减 */
+
+  /* 内容区 */
+  --custom-callout-content-padding-top: 0px;
+  --custom-callout-content-padding-bottom: 0px;
+  --custom-callout-content-offset-x: -18px; /* 右加左减 */
+  --custom-callout-code-gap: 2px;           /* 段落与紧随代码块的间距 */
+
+  /* 内容区底部分割线 */
+  --custom-callout-divider-width: 100%;
+  --custom-callout-divider-thickness: var(--hr-thickness);
+  --custom-callout-divider-style: solid;
+  --custom-callout-divider-color: var(--hr-color);
+  --custom-callout-divider-margin-top: 2px;
+  --custom-callout-divider-margin-bottom: 2px;
+}
+
+/* ================================================================================
+   【2】Type默认值
+   定义在 .callout 而非 body: 每层 callout 都会重置,嵌套时不继承外层的值
+   ================================================================================ */
+.callout {
+  --custom-callout-background: color-mix(
+    in srgb,
+    var(--custom-callout-accent) var(--custom-callout-background-strength),
+    transparent
+  );
+  --custom-callout-icon-display: flex;
+  --custom-callout-icon-stroke-width: 2px;
+  --custom-callout-icon-offset-x: 0em;     /* 右加左减 */
+  --custom-callout-icon-offset-y: 0.03em;  /* 上加下减 */
+  --custom-callout-title-offset-x: -2px;   /* 右加左减 */
+  --custom-callout-fold-offset-x: -6px;    /* 右加左减 */
+}
+
+/* ================================================================================
+   【3】Type配色
+   ================================================================================ */
+.callout[data-callout="note"] {
+  --custom-callout-accent: hsl(220 100% 60%);
+}
+
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
+  --custom-callout-accent: hsl(200 100% 50%);
+}
+
+.callout[data-callout="todo"] {
+  --custom-callout-accent: hsl(190 100% 40%);
+}
+
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) {
+  --custom-callout-accent: hsl(170 100% 40%);
+}
+
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  --custom-callout-accent: hsl(140 90% 40%);
+}
+
+.callout:is(
+  [data-callout="question"], [data-callout="help"], [data-callout="faq"],
+  [data-callout="warning"], [data-callout="caution"], [data-callout="attention"]
+) {
+  --custom-callout-accent: hsl(30 100% 45%);
+}
+
+.callout:is(
+  [data-callout="failure"], [data-callout="fail"], [data-callout="missing"],
+  [data-callout="danger"], [data-callout="error"], [data-callout="bug"]
+) {
+  --custom-callout-accent: hsl(350 80% 55%);
+}
+
+.callout:is([data-callout="example"], [data-callout="sentence"]) {
+  --custom-callout-accent: hsl(255 80% 60%);
+}
+
+.callout:is([data-callout="quote"], [data-callout="cite"]) {
+  --custom-callout-accent: hsl(0 0% 50%);
+  --custom-callout-background: hsl(0 0% 60% / 15%);
+}
+
+.callout[data-callout="translation"] {
+  --custom-callout-accent: hsl(50 100% 50% / 77%);
+  --custom-callout-background: transparent;
+}
+
+.callout:is([data-callout="info"], [data-callout="thinking"], [data-callout="chat"]) {
+  --custom-callout-accent: #666;
+  --custom-callout-background: transparent;
+}
+
+/* ================================================================================
+   【4】Type图标及微调
+   ================================================================================ */
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
+  --callout-icon: lucide-receipt-text;
+}
+
+.callout[data-callout="info"] {
+  --callout-icon: lucide-message-square-text;
+  --custom-callout-icon-offset-x: 0.02em;
+  --custom-callout-icon-offset-y: -0.02em;
+}
+
+.callout[data-callout="thinking"] {
+  --callout-icon: lucide-brain;
+  --custom-callout-icon-display: none;
+  --custom-callout-title-offset-x: 0px;
+}
+
+.callout[data-callout="chat"] {
+  --callout-icon: lucide-scan-eye;
+  --custom-callout-icon-display: none;
+  --custom-callout-title-offset-x: 0px;
+}
+
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
+  --custom-callout-icon-offset-x: 0.02em;
+  --custom-callout-icon-offset-y: 0em;
+}
+
+.callout[data-callout="example"] {
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 8H9.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5H15"/><path d="M9 12h4"/></svg>';
+}
+
+.callout[data-callout="sentence"] {
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8H11a2 2 0 100 4h2a2 2 0 110 4H9"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
+}
+
+.callout[data-callout="translation"] {
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V8"/><path d="M9 8h6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
+}
+
+.callout:is([data-callout="example"], [data-callout="sentence"], [data-callout="translation"]) {
+  --custom-callout-icon-size: 18px;
+  --custom-callout-icon-offset-x: -0.05em;
+  --custom-callout-icon-offset-y: 0em;
+  --custom-callout-title-offset-x: -0.27em;
+  --custom-callout-fold-offset-x: -8px;
+}
+
+/* ================================================================================
+   【5】外观规则
+   ================================================================================ */
+/* 偏移: 作用于所有 callout (含自定义类型) */
+.callout {
+  & .callout-icon :is(.svg-icon, svg) {
+    transform:
+      translateX(var(--custom-callout-icon-offset-x))
+      translateY(calc(-1 * var(--custom-callout-icon-offset-y)));
+  }
+
+  & .callout-title-inner {
+    transform: translateX(var(--custom-callout-title-offset-x));
+  }
+
+  & .callout-fold {
+    transform: translateX(var(--custom-callout-fold-offset-x));
+  }
+}
+
+/* 配色与图标: 仅作用于名单内类型,其余保持 Obsidian 默认外观 */
+.callout:is(
+  [data-callout="note"],
+  [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"],
+  [data-callout="info"],
+  [data-callout="todo"],
+  [data-callout="tip"], [data-callout="hint"], [data-callout="important"],
+  [data-callout="success"], [data-callout="check"], [data-callout="done"],
+  [data-callout="question"], [data-callout="help"], [data-callout="faq"],
+  [data-callout="warning"], [data-callout="caution"], [data-callout="attention"],
+  [data-callout="failure"], [data-callout="fail"], [data-callout="missing"],
+  [data-callout="danger"], [data-callout="error"],
+  [data-callout="bug"],
+  [data-callout="example"],
+  [data-callout="quote"], [data-callout="cite"],
+  [data-callout="chat"],
+  [data-callout="thinking"],
+  [data-callout="sentence"],
+  [data-callout="translation"]
+) {
+  background-color: var(--custom-callout-background);
+
+  /* 只匹配自身标题栏,避免污染嵌套的 callout */
+  & > .callout-title {
+    & > :is(.callout-title-inner, .callout-fold) {
+      color: var(--custom-callout-accent);
+    }
+
+    & > .callout-icon {
+      display: var(--custom-callout-icon-display);
+
+      & :is(.svg-icon, svg) {
+        color: var(--custom-callout-accent);
+        stroke-width: var(--custom-callout-icon-stroke-width);
+      }
+    }
+  }
+}
+
+/* 内联SVG图标: 强制线框样式 */
+.callout:is(
+  [data-callout="warning"], [data-callout="caution"], [data-callout="attention"],
+  [data-callout="example"], [data-callout="sentence"], [data-callout="translation"]
+) > .callout-title > .callout-icon :is(.svg-icon, svg) {
+  fill: none !important;
+  stroke: currentColor;
+}
+
+/* 自定义图标尺寸 */
+.callout:is([data-callout="example"], [data-callout="sentence"], [data-callout="translation"])
+  > .callout-title > .callout-icon :is(.svg-icon, svg) {
+  width: var(--custom-callout-icon-size);
+  height: var(--custom-callout-icon-size);
+}
+
+/* ================================================================================
+   【6】布局规则
+   折叠与展开共用同一盒模型,切换时零位移
+   ================================================================================ */
+/* 外层容器 */
+body .markdown-rendered .callout {
+  display: flow-root !important;
+  box-sizing: border-box;
+  padding-block: 0 !important;
+  border-width: var(--custom-callout-border-width) !important;
+  box-shadow: none !important; /* 以防主题用阴影画线 */
+}
+
+/* 标题栏: 唯一控制标题上下留白的盒子 (正值走 padding,负值走 margin) */
+body .markdown-rendered .callout > .callout-title {
+  box-sizing: border-box;
+  margin-block:
+    min(0px, var(--custom-callout-titlebar-padding-top))
+    min(0px, var(--custom-callout-titlebar-padding-bottom)) !important;
+  padding-block:
+    max(0px, var(--custom-callout-titlebar-padding-top))
+    max(0px, var(--custom-callout-titlebar-padding-bottom)) !important;
+  border-top-width: 0 !important;
+  line-height: var(--custom-callout-titlebar-line-height) !important;
+  align-items: center !important;
+  transform: translateX(var(--custom-callout-titlebar-offset-x)) !important;
+
+  /* 图标、文字、箭头共用行高与垂直基准 */
+  & > :is(.callout-icon, .callout-title-inner, .callout-fold) {
+    margin-block: 0 !important;
+    line-height: inherit !important;
+    align-self: center !important;
+  }
+}
+
+/* 内容区: transform 不参与文档流布局 */
+body .markdown-rendered .callout > .callout-content {
+  box-sizing: border-box;
+  margin: 0 !important;
+  transform: translateX(var(--custom-callout-content-offset-x)) !important;
+
+  /* 清除首尾外边距,防止额外位移 */
+  & > :first-child {
+    margin-top: 0 !important;
+  }
+
+  & > :last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* 段落紧接代码块 */
+  & > p:has(+ pre) {
+    margin-bottom: 0 !important;
+  }
+
+  & > p + pre {
+    margin-top: var(--custom-callout-code-gap) !important;
+  }
+}
+
+/* 仅展开态: display 带 !important,若作用于折叠态会让内容无法收起 */
+body .markdown-rendered .callout:not(.is-collapsed) > .callout-content {
+  display: flow-root !important;
+  padding-block:
+    var(--custom-callout-content-padding-top)
+    var(--custom-callout-content-padding-bottom) !important;
+
+  &::after {
+    content: "";
+    display: block;
+    box-sizing: border-box;
+    width: var(--custom-callout-divider-width);
+    height: 0;
+    margin: var(--custom-callout-divider-margin-top) auto var(--custom-callout-divider-margin-bottom);
+    border-top:
+      var(--custom-callout-divider-thickness)
+      var(--custom-callout-divider-style)
+      var(--custom-callout-divider-color);
+    pointer-events: none;
+  }
+}
