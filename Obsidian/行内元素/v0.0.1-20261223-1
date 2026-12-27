@@ -1,5 +1,7 @@
 body {
+  /* 粗体 */
   --inline-bold-weight: 500;
+  /* 行内代码 */
   --inline-code-bg: hsl(0 0% 20%);
 }
 
@@ -13,10 +15,10 @@ body {
 :is(.markdown-source-view, .markdown-reading-view, .markdown-preview-view)
   :is(strong, .cm-strong) {
   font-weight: var(--inline-bold-weight) !important;
-  -webkit-text-stroke: 0 currentColor;
+  -webkit-text-stroke: 0px currentColor;   /* 描边(视觉字重) */
 }
 
-/* 行内代码（阅读 / 实时预览 / 源码模式，含表格） */
+/* 行内代码 (阅读/编辑/源码模式,含表格) */
 :is(.markdown-source-view, .markdown-reading-view, .markdown-preview-view)
   :is(:not(pre) > code, .cm-inline-code:not(.cm-formatting)) {
   background-color: var(--inline-code-bg) !important;
