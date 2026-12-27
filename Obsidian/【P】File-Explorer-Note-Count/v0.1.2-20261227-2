@@ -1,0 +1,79 @@
+body {
+    /* 文字 */
+    --fenc-font-family: "Airal";
+    --fenc-font-size: 0.93em;
+    --fenc-font-weight: 500;
+
+    /* 颜色强度 0%~100% */
+    --fenc-alpha: 40%;                /* 常态 */
+    --fenc-alpha-hover: 100%;         /* 悬停 */
+    --fenc-alpha-active: 100%;        /* 选中 */
+
+    /* 亮度滤镜:1原,>1亮,<1深 */
+    --fenc-brightness-dark: 1;        /* 深色主题 */
+    --fenc-brightness-light: 1;       /* 浅色主题 */
+
+    /* 徽章外观 */
+    --fenc-bg-alpha: 0%;              /* 背景强度 */
+    --fenc-radius: 4px;
+    --fenc-pad-x: 4px;
+    --fenc-pad-y: 2px;
+    --fenc-margin-right: 0px;
+
+    /* 过渡时间 */
+    --fenc-transition: 100ms;
+}
+
+
+/* ====================================================================================================
+   变量区结束,规则区开始
+   ==================================================================================================== */
+
+
+/* 注：--_fenc-* 为内部变量 */
+/* 按主题选择亮度滤镜 */
+body.theme-light { --_fenc-brightness: var(--fenc-brightness-light); }
+body.theme-dark  { --_fenc-brightness: var(--fenc-brightness-dark); }
+
+
+/* 基础样式(普通文件夹 + 根目录行) */
+body :is(.nav-folder-title, .oz-explorer-root-nav-folder-title)[data-count]::after {
+    --_fenc-color: var(--fenc-color, var(--text-muted));
+    --_fenc-alpha: var(--fenc-alpha);
+
+    color: var(--_fenc-color);
+    font-family: var(--fenc-font-family, inherit);
+    font-size: var(--fenc-font-size);
+    font-weight: var(--fenc-font-weight);
+    font-variant-numeric: tabular-nums;
+
+    margin-right: var(--fenc-margin-right);
+    padding: var(--fenc-pad-y) var(--fenc-pad-x);
+    border-radius: var(--fenc-radius);
+    filter: brightness(var(--_fenc-brightness, 1));
+
+    /* 必须保留 opacity 过渡,插件靠它淡出"已展开文件夹"的数字 */
+    transition: var(--fenc-transition) ease-in-out;
+    transition-property: opacity, color, background-color;
+}
+
+
+/* 鼠标悬停 */
+body :is(.nav-folder-title, .oz-explorer-root-nav-folder-title)[data-count]:hover::after {
+    --_fenc-alpha: var(--fenc-alpha-hover);
+}
+
+
+/* 当前选中 / 聚焦的文件夹(须写在悬停之后,两者同时满足时以选中为准) */
+body .nav-folder-title:is(.is-active, .has-focus)[data-count]::after {
+    --_fenc-alpha: var(--fenc-alpha-active);
+}
+
+
+/* 透明度与背景色;不支持 color-mix 的旧版本保持纯色 */
+@supports (color: color-mix(in srgb, red, blue)) {
+    body :is(.nav-folder-title, .oz-explorer-root-nav-folder-title)[data-count]::after {
+        color: color-mix(in srgb, var(--_fenc-color) var(--_fenc-alpha), transparent);
+        background-color: color-mix(in srgb, var(--_fenc-color) var(--fenc-bg-alpha), transparent);
+    }
+}
