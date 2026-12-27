@@ -1,0 +1,53 @@
+/* --- 分割线样式 ----------------------------------------------------------------------------- */
+.workspace-leaf-content[data-type="file-explorer"] {
+  --folder-divider-color: hsl(0 0% 20%);
+  --folder-divider-thickness: 1px;
+  --folder-divider-style: dashed;
+  --folder-divider-space-y: 1px;           /* 上下间距 */
+  --folder-divider-inset-x: -1px;           /* 左右间距 */
+}
+
+/* --- 上分割 ----------------------------------------------------------------------------- */
+.workspace-leaf-content[data-type="file-explorer"]
+.nav-folder:is(
+  :has(> .nav-folder-title[data-path="模板muban"]),
+  :has(> .nav-folder-title[data-path="【Xprompt】"]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""])
+)::before,
+
+/* --- 下分割 ----------------------------------------------------------------------------- */
+.workspace-leaf-content[data-type="file-explorer"]
+.nav-folder:is(
+  :has(> .nav-folder-title[data-path="Clippings"]),
+  :has(> .nav-folder-title[data-path="【Z】"]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path="地理"]),
+  :has(> .nav-folder-title[data-path=""]),
+  :has(> .nav-folder-title[data-path="图片附件"])
+)::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  height: 0;
+
+  margin: var(--folder-divider-space-y)
+          var(--folder-divider-inset-x);
+
+  border: 0;
+  border-top: var(--folder-divider-thickness)
+              var(--folder-divider-style)
+              var(--folder-divider-color);
+
+  opacity: var(--folder-divider-opacity);
+  pointer-events: none;
+}
