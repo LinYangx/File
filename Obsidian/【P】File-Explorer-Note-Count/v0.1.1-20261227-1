@@ -9,7 +9,7 @@ body {
     --fenc-font-weight: 400;
     --fenc-margin-right: 0px;
     /* 徽章背景 */
-    --fenc-bg-alpha: 0%;          /* 0% 即无背景 */
+    --fenc-bg-alpha: 0%;
     --fenc-radius: 4px;
     --fenc-pad-x: 4px;
     --fenc-pad-y: 2px;
@@ -17,9 +17,16 @@ body {
     --fenc-transition: 100ms;
 }
 
+
+/* ====================================================================================================
+   变量区结束 规则区开始
+   ==================================================================================================== */
+
+
 /* 按主题选择亮度滤镜 */
 body.theme-light { --fenc-brightness: var(--fenc-brightness-light); }
 body.theme-dark  { --fenc-brightness: var(--fenc-brightness-dark); }
+
 
 /* 基础样式(普通文件夹 + 根目录行) */
 body .nav-folder-title[data-count]::after,
@@ -44,11 +51,13 @@ body .oz-explorer-root-nav-folder-title[data-count]::after {
         background-color var(--fenc-transition) ease-in-out;
 }
 
+
 /* 鼠标悬停 */
 body .nav-folder-title[data-count]:hover::after,
 body .oz-explorer-root-nav-folder-title[data-count]:hover::after {
     color: color-mix(in srgb, var(--fenc-color, var(--text-muted)) var(--fenc-alpha-hover), transparent);
 }
+
 
 /* 当前选中 / 聚焦的文件夹 */
 body .nav-folder-title.is-active[data-count]::after,
