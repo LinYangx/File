@@ -1,0 +1,225 @@
+body {
+/* ------------------------------------------------------------
+   标题颜色
+   ------------------------------------------------------------ */
+  /* 色块 */
+  --h1-block-bg: hsla(260, 80%, 50%, 0.99);
+  --h2-block-bg: hsla(360, 80%, 40%, 0.99);
+  --h3-block-bg: hsla(50, 100%, 50%, 0.66);
+  --h4-block-bg: hsla(140, 60%, 50%, 0.66);
+  /* 色条 */
+  --h5-bar-color: hsla(140, 60%, 50%, 0.66);
+  --h6-bar-color: hsla(220, 60%, 50%, 0.99);
+  --bar-width: 14px;
+  --bar-height: 1em;
+  --bar-gap: 1px;
+  --bar-radius: 0px;
+  --bar-offset-y: -0.1em;
+  /* 字色 */
+  --h1-block-text: hsl(0, 0%, 70%);
+  --h2-block-text: hsl(0, 0%, 70%);
+  --h3-block-text: hsl(0, 0%, 0%);
+  --h4-block-text: hsl(0, 0%, 0%);
+
+
+/* ------------------------------------------------------------
+   标题布局
+   ------------------------------------------------------------ */
+  /* 水平偏移 */
+  --h1-block-pad-x: 0.1em;
+  --h2-block-pad-x: 0.2em;
+  --h3-block-pad-x: 0.2em;
+  --h4-block-pad-x: 0.2em;
+  /* 上下留白 */
+  --h1-space-top: 0em;
+  --h1-space-bottom: 0.1em;
+  --h2-space-top: 0.1em;
+  --h2-space-bottom: 0.1em;
+  --h3-space-top: 0.1em;
+  --h3-space-bottom: 0.1em;
+  /* 前导符 */
+  --h1-leader-color: var(--h1-block-bg);
+  --h1-leader-thickness: 5px;
+  --h1-leader-gap: 0;
+  --h1-leader-min-width: 2em;
+  --h1-leader-opacity: 1;
+  --h1-leader-live-offset-y: -100%;
+  --h2-leader-color: var(--h2-block-bg);
+  --h2-leader-thickness: 5px;
+  --h2-leader-gap: 0;
+  --h2-leader-min-width: 2em;
+  --h2-leader-opacity: var(--h1-leader-opacity);
+  --h2-leader-live-offset-y: 0%;
+}
+
+
+/* ====================================================================================================
+   级别映射:各级变量 → 内部别名(--_ 前缀),下方通用规则只读别名
+   ==================================================================================================== */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
+.markdown-rendered h1 {
+  --_block-bg: var(--h1-block-bg);
+  --_block-text: var(--h1-block-text);
+  --_block-pad-x: var(--h1-block-pad-x);
+  --_space-top: var(--h1-space-top);
+  --_space-bottom: var(--h1-space-bottom);
+  --_leader-color: var(--h1-leader-color);
+  --_leader-thickness: var(--h1-leader-thickness);
+  --_leader-gap: var(--h1-leader-gap);
+  --_leader-min-width: var(--h1-leader-min-width);
+  --_leader-opacity: var(--h1-leader-opacity);
+  --_leader-offset-y: var(--h1-leader-live-offset-y);
+  --_leader-anchor-side: bottom;   /* 前导符对齐色块底边 */
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2,
+.markdown-rendered h2 {
+  --_block-bg: var(--h2-block-bg);
+  --_block-text: var(--h2-block-text);
+  --_block-pad-x: var(--h2-block-pad-x);
+  --_space-top: var(--h2-space-top);
+  --_space-bottom: var(--h2-space-bottom);
+  --_leader-color: var(--h2-leader-color);
+  --_leader-thickness: var(--h2-leader-thickness);
+  --_leader-gap: var(--h2-leader-gap);
+  --_leader-min-width: var(--h2-leader-min-width);
+  --_leader-opacity: var(--h2-leader-opacity);
+  --_leader-offset-y: var(--h2-leader-live-offset-y);
+  --_leader-anchor-side: top;      /* 前导符对齐色块顶边 */
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3,
+.markdown-rendered h3 {
+  --_block-bg: var(--h3-block-bg);
+  --_block-text: var(--h3-block-text);
+  --_block-pad-x: var(--h3-block-pad-x);
+  --_space-top: var(--h3-space-top);
+  --_space-bottom: var(--h3-space-bottom);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4,
+.markdown-rendered h4 {
+  --_block-bg: var(--h4-block-bg);
+  --_block-text: var(--h4-block-text);
+  --_block-pad-x: var(--h4-block-pad-x);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5,
+.markdown-rendered h5 {
+  --_bar-color: var(--h5-bar-color);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6,
+.markdown-rendered h6 {
+  --_bar-color: var(--h6-bar-color);
+}
+
+
+/* ====================================================================================================
+   色块 H1–H4
+   ==================================================================================================== */
+/* 实时预览:inline 片段,换行时逐行克隆背景与内边距 */
+.markdown-source-view.mod-cm6
+  .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4)
+  :is(.cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4) {
+  padding: 0 var(--_block-pad-x);
+  background: var(--_block-bg);
+  color: var(--_block-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 阅读模式:色块宽度随内容 */
+.markdown-rendered :is(h1, h2, h3, h4) {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 var(--_block-pad-x);
+  background: var(--_block-bg);
+  color: var(--_block-text);
+}
+
+
+/* ====================================================================================================
+   色条 H5–H6
+   ==================================================================================================== */
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-5, .HyperMD-header-6)::before,
+.markdown-rendered :is(h5, h6)::before {
+  content: "";
+  display: inline-block;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  margin-right: var(--bar-gap);
+  border-radius: var(--bar-radius);
+  background: var(--_bar-color);
+  vertical-align: var(--bar-offset-y);
+}
+
+
+/* ====================================================================================================
+   上下留白 H1–H3(实时预览)
+   ==================================================================================================== */
+/* 用 padding 而非 margin:CodeMirror 量不到 margin,会导致光标和点击错位 */
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
+  padding-top: var(--_space-top);
+  padding-bottom: var(--_space-bottom);
+}
+
+
+/* ====================================================================================================
+   前导符 H1–H2
+   ==================================================================================================== */
+/* ---------- 共用外观 ---------- */
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2)::after,
+.markdown-rendered :is(h1, h2)::after {
+  content: "";
+  min-width: var(--_leader-min-width);
+  margin-left: var(--_leader-gap);
+  border-top: var(--_leader-thickness) solid var(--_leader-color);
+  opacity: var(--_leader-opacity);
+}
+
+/* ---------- 实时预览:锚点定位,不干扰 CodeMirror 编辑 ---------- */
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2) {
+  position: relative;              /* 同时把锚点查找范围限制在本行 */
+}
+
+.markdown-source-view.mod-cm6
+  .cm-line:is(.HyperMD-header-1, .HyperMD-header-2)
+  :is(.cm-header-1, .cm-header-2) {
+  anchor-name: --heading-text;     /* 锚定文字色块,而非整个 .cm-line */
+}
+
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2)::after {
+  position: absolute;
+  position-anchor: --heading-text;
+  top: anchor(var(--_leader-anchor-side));
+  right: 0;
+  left: anchor(right);
+  transform: translateY(var(--_leader-offset-y));
+  pointer-events: none;
+}
+
+/* ---------- 阅读模式:弹性布局 ---------- */
+.markdown-rendered :is(h1, h2) {
+  display: flex;
+  align-items: center;
+}
+
+.markdown-rendered :is(h1, h2)::after {
+  flex: 1 1 auto;
+}
+
+
+/* ====================================================================================================
+   折叠箭头:平时隐藏,悬停显现
+   ==================================================================================================== */
+.cm-fold-indicator,
+.markdown-reading-view .collapse-indicator {
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.cm-fold-indicator:hover,
+.markdown-reading-view .collapse-indicator:hover {
+  opacity: 1;
+}
