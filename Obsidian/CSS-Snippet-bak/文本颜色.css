@@ -1,0 +1,10 @@
+/* 粗体文本字重 */
+:is(
+  .markdown-source-view,
+  .markdown-reading-view,
+  .markdown-preview-view
+)
+:is(strong, .cm-strong) {
+  font-weight: 500 !important;
+  -webkit-text-stroke: 0px currentColor;
+}

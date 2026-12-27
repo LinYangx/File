@@ -1,0 +1,51 @@
+:root {
+    /* 左侧边栏标签头的左侧留白 */
+    --left-sidebar-tab-header-padding-left: 35px;
+    /* 主编辑区水平标签栏的左端留白 */
+    --main-editor-tab-header-padding-left: 39px;
+    /* 左侧边栏展开／收起按钮的位置与层级 */
+    --left-sidebar-toggle-top: -0.025em;
+    --left-sidebar-toggle-left: 0.3em;
+    --left-sidebar-toggle-margin: 0;
+    --left-sidebar-toggle-z-index: 20;
+    /* 显隐右侧边栏展缩按钮 */
+    --right-sidebar-toggle-display: none;
+    /* 显隐标签列表下拉按钮 */
+    --tab-list-dropdown-toggle-display: none;
+}
+
+/* ====================================================================================================
+   变量区结束,规则区开始
+   ==================================================================================================== */
+
+
+/* 仅为左侧边栏的标签头留出空间,不影响右侧边栏 */
+.workspace-split.mod-left-split .workspace-tab-header-container {
+    box-sizing: border-box;
+    padding-left: var(--left-sidebar-tab-header-padding-left) !important;
+}
+
+/* 为主编辑区的原生水平标签栏左端留出空间,避免按钮与标题重叠 */
+.workspace-split.mod-root .workspace-tab-header-container {
+    box-sizing: border-box;
+    padding-left: var(--main-editor-tab-header-padding-left) !important;
+}
+
+/* 固定左侧边栏展开／收起按钮的位置 */
+.sidebar-toggle-button.mod-left {
+    position: fixed !important;
+    top: var(--left-sidebar-toggle-top) !important;
+    left: var(--left-sidebar-toggle-left) !important;
+    margin: var(--left-sidebar-toggle-margin) !important;
+    z-index: var(--left-sidebar-toggle-z-index);
+}
+
+/* 显隐右侧边栏展开／收起按钮 */
+.sidebar-toggle-button.mod-right {
+    display: var(--right-sidebar-toggle-display) !important;
+}
+
+/* 显隐标签列表中的下拉箭头按钮 */
+.workspace-tab-header-tab-list > span.clickable-icon:has(> svg.lucide-chevron-down) {
+    display: var(--tab-list-dropdown-toggle-display) !important;
+}

@@ -1,0 +1,7 @@
+.markdown-preview-view img,
+.markdown-source-view.mod-cm6 .image-embed img {
+  max-width: 100%;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+}
