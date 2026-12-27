@@ -1,0 +1,27 @@
+body {
+  --hr-width: 100%;                 /* 宽度 (600px) */
+  --hr-thickness: 0.1em;           /* 粗细 */
+  --hr-style: solid;                    /* 线型 */
+  --hr-color: hsl(0 0% 20%);
+
+
+/* ====================================================================================================
+   变量区结束,规则区开始
+   ==================================================================================================== */
+
+
+/* 阅读视图与实时预览 */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-hr hr {
+  width: var(--hr-width);
+  margin: var(--hr-margin-top) auto var(--hr-margin-bottom);
+  padding: 0;
+
+  border: none !important;
+  border-top: var(--hr-thickness) var(--hr-style) var(--hr-color) !important;
+  border-radius: 0;
+
+  background: transparent !important;
+  box-shadow: none;
+  opacity: var(--hr-opacity);
+}
