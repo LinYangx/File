@@ -1,0 +1,63 @@
+body {
+    /* 文字 */
+    --fenc-font-family: "Arial";
+    --fenc-font-size: 0.92em;
+    --fenc-font-weight: 600;
+    /* 徽章外观 */
+    --fenc-radius: 4px;
+    --fenc-pad-x: 4px;
+    --fenc-pad-y: 2px;
+    --fenc-margin-right: 0px;
+}
+
+/* 深浅主题 */
+body.theme-dark {
+    --fenc-text-color:        hsl(0 0% 22%);    /* 文字:常态 */
+    --fenc-text-color-hover:  hsl(0 0% 40%);          /* 文字:悬停 */
+    --fenc-text-color-active: hsl(0 0% 40%);          /* 文字:选中 */
+    --fenc-bg-color:          hsl(0 0% 40% / 0%);     /* 徽章背景(0%=不显示) */
+}
+
+body.theme-light {
+    --fenc-text-color:        hsl(0 0% 40% / 40%);    /* 文字:常态 */
+    --fenc-text-color-hover:  hsl(0 0% 40%);          /* 文字:悬停 */
+    --fenc-text-color-active: hsl(0 0% 40%);          /* 文字:选中 */
+    --fenc-bg-color:          hsl(0 0% 40% / 0%);     /* 徽章背景(0%=不显示) */
+}
+
+
+/* ====================================================================================================
+   变量区结束,规则区开始
+   ==================================================================================================== */
+
+
+/* 基础样式(普通文件夹 + 根目录行) */
+body :is(.nav-folder-title, .oz-explorer-root-nav-folder-title)[data-count]::after {
+    color: var(--fenc-text-color);
+    background-color: var(--fenc-bg-color);
+    font-family: var(--fenc-font-family, inherit);
+    font-size: var(--fenc-font-size);
+    font-weight: var(--fenc-font-weight);
+    font-variant-numeric: tabular-nums;
+	 letter-spacing: -0.05em;    /* 字距:负值更紧 */
+
+    margin-right: var(--fenc-margin-right);
+    padding: var(--fenc-pad-y) var(--fenc-pad-x);
+    border-radius: var(--fenc-radius);
+
+    /* 必须保留 opacity 过渡,插件靠它淡出"已展开文件夹"的数字 */
+    transition: 100ms ease-in-out;    /* 过渡时间 */
+    transition-property: opacity, color, background-color;
+}
+
+
+/* 鼠标悬停 */
+body :is(.nav-folder-title, .oz-explorer-root-nav-folder-title)[data-count]:hover::after {
+    color: var(--fenc-text-color-hover);
+}
+
+
+/* 当前选中 / 聚焦的文件夹(须写在悬停之后,两者同时满足时以选中为准) */
+body .nav-folder-title:is(.is-active, .has-focus)[data-count]::after {
+    color: var(--fenc-text-color-active);
+}
