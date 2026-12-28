@@ -1,0 +1,192 @@
+body {
+  /* 行 */
+  --fe-item-height: 20px;        /* 行高 */
+  --fe-item-line-height: 1.2;    /* 文字行距 */
+  --fe-item-gap: 0px;            /* 行间距 */
+  --fe-item-pad-right: 0px;      /* 行右侧内边距 */
+  --fe-item-radius: 0px;
+
+  /* 折叠箭头 */
+  --fe-chevron-left: -3px;       /* 与左缘的距离 */
+  --fe-chevron-text-gap: 3px;    /* 与标题的间距 */
+  --fe-chevron-size: 11px;       /* 大小 */
+  --fe-chevron-color: hsl(0 0% 20%);     /* 默认: var(--nav-collapse-icon-color) */
+
+  /* 层级缩进 */
+  --fe-child-indent: 10px;       /* 子级缩进 */
+  --fe-file-shift: -999px;       /* 文件名水平偏移,极大负值即贴左缘 */
+
+  /* 树线 */
+  --fe-guide-width: 0.18rem;
+  --fe-guide-offset: 0px;        /* 水平偏移 */
+  --fe-guide-color: #888;        /* 后备色：主题未提供标题色时使用 */
+  --fe-guide-opacity: 1;
+  --fe-guide-style: solid;
+  --fe-guide-transition: border-color 0.15s ease, opacity 0.15s ease;
+
+  /* 文件夹文字亮度 */
+  --fe-folder-brightness: 1.3;   /* 1原色,<1变暗,>1变亮 */
+
+  /* 悬停与选中颜色(默认继承主题) */
+  --fe-hover-bg: var(--background-modifier-hover);
+  --fe-hover-text: var(--text-normal);
+  --fe-active-bg: var(--background-modifier-active-hover, var(--background-modifier-hover));
+  --fe-active-text: var(--text-normal);
+
+  /* 派生变量(无需修改) */
+  --fe-file-title-pad-left: calc(
+    var(--fe-chevron-left)
+    + var(--fe-chevron-size)
+    + var(--fe-chevron-text-gap)
+    + var(--fe-file-shift)
+  );
+}
+
+
+/* ====================================================================================================
+   变量区结束,规则区开始
+   ==================================================================================================== */
+
+
+.workspace-leaf-content[data-type="file-explorer"] {
+
+/* --- 行 ----------------------------------------------------------------------------- */
+  & .tree-item-self {
+    display: flex;
+    align-items: center;
+    height: var(--fe-item-height);
+    line-height: var(--fe-item-line-height);
+    margin: var(--fe-item-gap) 0;
+    padding: 0 var(--fe-item-pad-right) 0 0;
+    border-radius: var(--fe-item-radius);
+
+    &:hover {
+      background-color: var(--fe-hover-bg);
+      color: var(--fe-hover-text);
+    }
+
+    /* 须在 :hover 之后,使选中色优先 */
+    &:is(.is-active, .has-focus, .is-selected) {
+      background-color: var(--fe-active-bg);
+      color: var(--fe-active-text);
+    }
+  }
+
+  /* 文件夹行：移除原生左内边距,使箭头贴左缘 */
+  & .tree-item-self.mod-collapsible {
+    padding-left: 0 !important;
+  }
+
+
+/* --- 折叠箭头 ----------------------------------------------------------------------------- */
+  & .tree-item-self > .collapse-icon {
+    position: static !important;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--fe-chevron-size);
+    height: var(--fe-chevron-size);
+    margin: 0 var(--fe-chevron-text-gap) 0 var(--fe-chevron-left) !important;
+    color: var(--fe-chevron-color);
+
+    & svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  & .tree-item-self:is(.is-active, .has-focus) > .collapse-icon {
+    color: var(--fe-active-text);
+  }
+
+
+/* --- 标题 ----------------------------------------------------------------------------- */
+  & .tree-item-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* 仅调节文件夹标题亮度 */
+  & .tree-item-self.mod-collapsible > .tree-item-inner {
+    filter: brightness(var(--fe-folder-brightness));
+  }
+
+  /* 物理与逻辑属性双写,兼容不同主题 */
+  & .nav-file > .nav-file-title {
+    padding-left: var(--fe-file-title-pad-left) !important;
+    padding-inline-start: var(--fe-file-title-pad-left) !important;
+  }
+
+
+/* --- 树线 ----------------------------------------------------------------------------- */
+  & .tree-item-children {
+    --_fe-guide-color: var(--h1-block-bg, var(--fe-guide-color));
+
+    position: relative;
+    margin-left: var(--fe-child-indent) !important;
+    padding-left: 0 !important;
+    border-left: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(
+        var(--fe-chevron-left)
+        + var(--fe-chevron-size) / 2
+        - var(--fe-child-indent)
+        - var(--fe-guide-width) / 2
+        + var(--fe-guide-offset)
+      );
+      width: 0;
+      border-left: var(--fe-guide-width) var(--fe-guide-style) var(--_fe-guide-color);
+      opacity: var(--fe-guide-opacity);
+      pointer-events: none;
+      transition: var(--fe-guide-transition);
+    }
+  }
+
+  /* 根目录没有父文件夹行,不绘制树线 */
+  & .nav-folder.mod-root > .tree-item-children::before {
+    display: none;
+  }
+
+  /* 逐层配色：嵌套深度即层级,第 5 层以下沿用第 5 层 */
+  & .nav-folder:not(.mod-root) > .tree-item-children {
+    & > .nav-folder > .tree-item-children {
+      --_fe-guide-color: var(--h2-block-bg, var(--fe-guide-color));
+
+      & > .nav-folder > .tree-item-children {
+        --_fe-guide-color: var(--h3-block-bg, var(--fe-guide-color));
+
+        & > .nav-folder > .tree-item-children {
+          --_fe-guide-color: var(--h4-block-bg, var(--fe-guide-color));
+
+          & > .nav-folder > .tree-item-children {
+            --_fe-guide-color: var(--h5-bar-color, var(--fe-guide-color));
+          }
+        }
+      }
+    }
+  }
+
+
+/* --- 滚动条 (隐藏并回收空间) ----------------------------------------------------------------------------- */
+  & .nav-files-container {
+    --scrollbar-width: 0px;            /* Obsidian 内部变量 */
+    --scrollbar-native-width: none;    /* Obsidian 内部变量 */
+
+    padding-right: 0 !important;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+
+    &::-webkit-scrollbar {
+      display: none !important;
+    }
+  }
+}
