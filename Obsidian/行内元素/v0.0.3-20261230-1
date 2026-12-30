@@ -1,0 +1,38 @@
+body {
+  /* 粗体 */
+  --inline-bold-weight: 500;
+  /* 行内代码 */
+  --inline-code-bg: hsl(0 0% 20%);
+  --inline-code-height: 1.2em;
+  --inline-code-font-size: 1em;
+}
+
+
+/* ====================================================================================================
+   变量区结束,规则区开始
+   ==================================================================================================== */
+
+
+/* 粗体 */
+:is(.markdown-source-view, .markdown-reading-view, .markdown-preview-view)
+  :is(strong, .cm-strong) {
+  font-weight: var(--inline-bold-weight) !important;
+  -webkit-text-stroke: 0px currentColor;   /* 描边(视觉字重) */
+}
+
+/* 行内代码 (阅读/编辑/源码模式,含表格) */
+:is(.markdown-source-view, .markdown-reading-view, .markdown-preview-view)
+  :is(:not(pre) > code, .cm-inline-code:not(.cm-formatting)) {
+  background-color: var(--inline-code-bg) !important;
+  display: inline-flex;
+  align-items: center;
+  height: var(--inline-code-height) !important;
+  font-size: var(--inline-code-font-size) !important;
+}
+
+/* 单层方括号 (实时预览保持普通文本样式,不影响真正的链接) */
+.markdown-source-view.mod-cm6.is-live-preview .cm-link.cm-hmd-barelink,
+.markdown-source-view.mod-cm6.is-live-preview .cm-link.cm-hmd-barelink:hover {
+  color: var(--text-normal) !important;
+  text-decoration: none !important;
+}
