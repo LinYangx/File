@@ -1,0 +1,23 @@
+/* 覆盖 Obsidian 默认圆角变量 */
+body {
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+}
+
+/* 覆盖普通元素及伪元素 */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* 覆盖滚动条：* 选不中滚动条伪元素,需单独声明 */
+::-webkit-scrollbar,
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner {
+  border-radius: 0 !important;
+}
