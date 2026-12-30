@@ -29,3 +29,10 @@ body {
   height: var(--inline-code-height) !important;
   font-size: var(--inline-code-font-size) !important;
 }
+
+/* 单层方括号 (实时预览保持普通文本样式,不影响真正的链接) */
+.markdown-source-view.mod-cm6.is-live-preview .cm-link.cm-hmd-barelink,
+.markdown-source-view.mod-cm6.is-live-preview .cm-link.cm-hmd-barelink:hover {
+  color: var(--text-normal) !important;
+  text-decoration: none !important;
+}
